@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمونه آزمون سوم فصل سوم ریاضی هشتم — چندضلعی‌ها (با شکل‌های کامل SVG)</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-zar-font@v1.0.0/B-Zar-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font@v1.0.0/B-Nazanin-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        body {
+            font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+            font-weight: bold;
+            background-color: #e2e8f0;
+            color: #000;
+            line-height: 1.40;
+            padding: 15px;
+        }
+
+        /* نوار ابزار بالای صفحه */
+        .toolbar {
+            max-width: 210mm;
+            margin: 0 auto 15px auto;
+            background: #ffffff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .toolbar-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .toolbar-hint {
+            font-size: 13px;
+            color: #334155;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+        .toolbar-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            padding: 8px 14px;
+            font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+            font-weight: bold;
+            font-size: 14.5px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-html {
+            background-color: #0f766e;
+            color: #ffffff;
+        }
+        .btn-html:hover {
+            background-color: #115e59;
+        }
+        .btn-print-exam {
+            background-color: #1a73e8;
+            color: #ffffff;
+        }
+        .btn-print-exam:hover {
+            background-color: #1557b0;
+        }
+        .btn-toggle-key {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        .btn-toggle-key.active {
+            background-color: #b45309;
+        }
+        .btn-print-key {
+            background-color: #0369a1;
+            color: #ffffff;
+        }
+        .btn-print-key:hover {
+            background-color: #075985;
+        }
+
+        /* ساختار صفحات A4 */
+        #pdf-wrapper {
+            width: 210mm;
+            margin: 0 auto;
+        }
+        .pdf-page {
+            width: 210mm;
+            height: 296mm;
+            background: #ffffff;
+            padding: 5mm 9mm;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .page-content {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        /* سربرگ رسمی */
+        .basmalah {
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;
+            font-size: 13.8px;
+            direction: rtl;
+        }
+        .header-table td {
+            border: 1.5px solid #000;
+            padding: 3px 6px;
+            vertical-align: middle;
+            text-align: right;
+            font-weight: bold;
+        }
+        .header-center {
+            text-align: center !important;
+            font-weight: bold;
+            background-color: #f8f9fa;
+            font-size: 14.5px;
+            line-height: 1.40;
+        }
+
+        /* جدول سؤالات */
+        .questions-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            font-weight: bold;
+            flex: 1 1 auto;
+            direction: rtl;
+        }
+        .questions-table th, .questions-table td {
+            border: 1.5px solid #000;
+            padding: 2.5px 6px;
+            vertical-align: top;
+            font-weight: bold;
+        }
+        .questions-table th {
+            background-color: #e9ecef;
+            text-align: center;
+            font-size: 14.5px;
+            height: 24px;
+            vertical-align: middle;
+        }
+        .col-row { width: 5.5%; text-align: center !important; vertical-align: middle !important; font-size: 15px; }
+        .col-text { width: 88%; text-align: right; }
+        .col-score { width: 6.5%; text-align: center !important; vertical-align: middle !important; font-size: 14.8px; }
+
+        .mixed-text {
+            direction: rtl;
+            text-align: right;
+            unicode-bidi: embed;
+            font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+            font-weight: bold;
+        }
+
+        /* استایل MathType یکپارچه و دقیق */
+        .mt {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 14pt;
+            font-weight: bold;
+            line-height: 1.2;
+            vertical-align: middle;
+            padding: 0 2px;
+        }
+        .mt .num, .mt .txt {
+            font-family: 'B Nazanin', 'Vazirmatn', Tahoma, serif;
+            font-weight: bold;
+            font-style: normal;
+        }
+        .mt .var {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-style: italic;
+        }
+        .mt .sym {
+            font-family: 'Times New Roman', 'Symbol', Tahoma, serif;
+            font-weight: bold;
+            font-style: normal;
+            padding: 0 1px;
+        }
+        .mt sup, .mt sub {
+            font-size: 85%;
+            line-height: 0;
+        }
+        .mt-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 2px;
+            font-size: 86%;
+            line-height: 1.05;
+        }
+        .mt-frac > span:first-child {
+            border-bottom: 1.4px solid #000;
+            padding: 0 3px 1px 3px;
+        }
+        .mt-frac > span:last-child {
+            padding: 1px 3px 0 3px;
+        }
+        .mt-ang3 {
+            display: inline-flex;
+            align-items: flex-end;
+            direction: ltr;
+            unicode-bidi: isolate;
+            vertical-align: baseline;
+            line-height: 1.05;
+            margin: 0 1px;
+        }
+        .mt-ang3 .ch-side {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-style: italic;
+            line-height: 1.05;
+        }
+        .mt-ang3 .ch-mid-wrap {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            line-height: 1.05;
+        }
+        .mt-ang3 .ch-mid-hat {
+            height: 6.5px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: -1px;
+        }
+        .mt-ang3 .ch-mid-letter {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-style: italic;
+            line-height: 1.05;
+        }
+        .mt-ang {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            vertical-align: middle;
+            line-height: 1;
+            margin: 0 1px;
+        }
+        .mt-ang .ang-hat {
+            width: 100%;
+            min-width: 10px;
+            height: 7px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: -1px;
+        }
+        .mt-ang .ang-hat svg {
+            width: 10px;
+            height: 7px;
+            display: block;
+        }
+        .mt-ang .ang-target {
+            display: inline-block;
+            line-height: 1.05;
+        }
+
+        .sub-item {
+            margin-top: 1.5px;
+            line-height: 1.36;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px 10px;
+            margin: 1px 0 2px 0;
+            font-size: 14.3px;
+        }
+        .answer-space {
+            margin-top: 2px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .pts-note {
+            font-size: 13px;
+            color: #1e3a8a;
+        }
+
+        .page-footer {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            padding-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* پاسخنامه تشریحی */
+        #answer-key-section {
+            display: none;
+        }
+        #answer-key-section.visible {
+            display: block;
+        }
+        .key-title {
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            padding: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.8px;
+            font-weight: bold;
+            line-height: 1.40;
+            flex: 1 1 auto;
+            direction: rtl;
+        }
+        .key-table th, .key-table td {
+            border: 1.3px solid #000;
+            padding: 3px 6px;
+            vertical-align: top;
+        }
+        .key-table th {
+            background-color: #e2e8f0;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 14px;
+            height: 25px;
+        }
+        .key-table .mt {
+            font-size: 13.2pt;
+        }
+
+        /* چاپ برداری دقیق صفحات A4 */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+        @media print {
+            html, body {
+                width: 210mm;
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .toolbar {
+                display: none !important;
+            }
+            #pdf-wrapper {
+                width: 210mm !important;
+                margin: 0 !important;
+            }
+            .pdf-page {
+                width: 210mm !important;
+                height: 296.5mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                background: #fff !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            .header-center, .questions-table th, .key-table th {
+                background-color: #fff !important;
+            }
+            .key-title {
+                background-color: #fff !important;
+                color: #000 !important;
+                border: 1.5px solid #000 !important;
+            }
+            body.print-exam-only #answer-key-section {
+                display: none !important;
+            }
+            body.print-exam-only .exam-page-2 {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            body.print-key-only .exam-page {
+                display: none !important;
+            }
+            body.print-key-only #answer-key-section {
+                display: block !important;
+            }
+            body.print-key-only .key-page-2 {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            body.print-all #answer-key-section {
+                display: block !important;
+            }
+            body.print-all .key-page-2 {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="print-all">
+
+    <div class="toolbar">
+        <div>
+            <div class="toolbar-title">نمونه آزمون سوم فصل سوم ریاضی هشتم — چندضلعی‌ها (۲۰ نمره | ۲ صفحه A4 + شکل‌های کامل SVG)</div>
+            <div class="toolbar-hint">نکته: برای ذخیره PDF در پنجره چاپ گزینه <strong>Save as PDF</strong> را انتخاب و تیک Headers and footers را بردارید.</div>
+        </div>
+        <div class="toolbar-actions">
+            <button type="button" class="btn btn-html" onclick="downloadHTMLFile()">📥 دانلود فایل HTML</button>
+            <button type="button" class="btn btn-print-exam" onclick="printAllTogether()">🖨️ چاپ یکپارچه (سؤالات + پاسخ‌نامه) PDF</button>
+            <button type="button" id="toggleKeyBtn" class="btn btn-toggle-key active" onclick="toggleAnswerKey()">🙈 مخفی کردن پاسخ‌نامه تشریحی</button>
+            <button type="button" class="btn btn-print-key" onclick="printExamOnly()">📄 چاپ فقط برگه سؤالات</button>
+        </div>
+    </div>
+
+    <div id="pdf-wrapper">
+
+        <!-- ==================== صفحه اول: برگه سؤالات دانش‌آموز ==================== -->
+        <div class="pdf-page exam-page">
+            <div class="page-content">
+                <div class="basmalah">باسمه تعالی</div>
+                <table class="header-table">
+                    <tr>
+                        <td style="width: 28%;">
+                            نام و نام خانوادگی: .................<br>
+                            کلاس: هشتم / .... &nbsp; تاریخ: ...........<br>
+                            دبیر: مهدی راه نما &nbsp;|&nbsp; مدت: ۶۰ دقیقه
+                        </td>
+                        <td class="header-center" style="width: 46%;">
+                            وزارت آموزش و پرورش<br>
+                            گروه ریاضی دوره اول متوسطه استان چهارمحال و بختیاری<br>
+                            <span style="font-size: 14px;">نمونه آزمون سوم فصل سوم ریاضی هشتم (چندضلعی‌ها)</span>
+                        </td>
+                        <td style="width: 26%;">
+                            بارم کل: ۲۰ نمره<br>
+                            نمره دانش‌آموز: .............<br>
+                            تعداد صفحات: ۲ صفحه
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="questions-table">
+                    <thead>
+                        <tr>
+                            <th class="col-row">ردیف</th>
+                            <th class="col-text">به نام خالق زیبایی‌های هندسی و نظم شگفت‌انگیز شکل‌ها</th>
+                            <th class="col-score">بارم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سؤال ۱: تشخیص چندضلعی، محدب/مقعر، منتظم، محور و مرکز تقارن -->
+                        <tr>
+                            <td class="col-row">۱</td>
+                            <td class="col-text mixed-text">
+                                با توجه به شکل‌های هندسی زیر، به پرسش‌های مربوط به هر شکل پاسخ دهید:
+                                <div style="display: flex; justify-content: space-around; align-items: center; margin: 3px 0;">
+                                    <!-- شکل (الف): خط شکسته باز (چندضلعی نیست) -->
+                                    <svg width="128" height="68" viewBox="0 0 128 68">
+                                        <rect x="4" y="3" width="120" height="62" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+                                        <g stroke="#e2e8f0" stroke-width="0.9">
+                                            <line x1="24" y1="3" x2="24" y2="65"/><line x1="44" y1="3" x2="44" y2="65"/>
+                                            <line x1="64" y1="3" x2="64" y2="65"/><line x1="84" y1="3" x2="84" y2="65"/><line x1="104" y1="3" x2="104" y2="65"/>
+                                            <line x1="4" y1="18" x2="124" y2="18"/><line x1="4" y1="33" x2="124" y2="33"/><line x1="4" y1="48" x2="124" y2="48"/>
+                                        </g>
+                                        <polyline points="28,43 28,14 92,14 92,43 54,43" fill="none" stroke="#0f172a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+                                        <circle cx="28" cy="43" r="2.6" fill="#dc2626"/>
+                                        <circle cx="54" cy="43" r="2.6" fill="#dc2626"/>
+                                        <text x="64" y="61" text-anchor="middle" font-family="B Zar" font-size="12.5" font-weight="bold">شکل (الف)</text>
+                                    </svg>
+
+                                    <!-- شکل (ب): پنج‌ضلعی مقعر با نمایش زاویه داخلی > 180 درجه -->
+                                    <svg width="132" height="68" viewBox="0 0 132 68">
+                                        <rect x="4" y="3" width="124" height="62" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+                                        <g stroke="#e2e8f0" stroke-width="0.9">
+                                            <line x1="24" y1="3" x2="24" y2="65"/><line x1="44" y1="3" x2="44" y2="65"/>
+                                            <line x1="64" y1="3" x2="64" y2="65"/><line x1="84" y1="3" x2="84" y2="65"/><line x1="104" y1="3" x2="104" y2="65"/>
+                                            <line x1="4" y1="18" x2="128" y2="18"/><line x1="4" y1="33" x2="128" y2="33"/><line x1="4" y1="48" x2="128" y2="48"/>
+                                        </g>
+                                        <polygon points="30,12 102,12 102,46 66,28 30,46" fill="#fef3c7" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="round"/>
+                                        <path d="M 59,31.5 A 8,8 0 1,1 73,31.5" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+                                        <circle cx="66" cy="28" r="2" fill="#dc2626"/>
+                                        <text x="66" y="61" text-anchor="middle" font-family="B Zar" font-size="12.5" font-weight="bold">شکل (ب)</text>
+                                    </svg>
+
+                                    <!-- شکل (پ): مثلث متساوی‌الاضلاع با مرکز O و ۳ محور تقارن -->
+                                    <svg width="128" height="68" viewBox="0 0 128 68">
+                                        <rect x="4" y="3" width="120" height="62" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+                                        <polygon points="64,9 87,47 41,47" fill="#dcfce7" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="round"/>
+                                        <line x1="64" y1="9" x2="64" y2="47" stroke="#15803d" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+                                        <line x1="87" y1="47" x2="52.5" y2="28" stroke="#15803d" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+                                        <line x1="41" y1="47" x2="75.5" y2="28" stroke="#15803d" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+                                        <circle cx="64" cy="34.3" r="2.4" fill="#dc2626"/>
+                                        <text x="67" y="32" font-family="Times New Roman" font-size="11.5" font-weight="bold" font-style="italic">O</text>
+                                        <text x="64" y="61" text-anchor="middle" font-family="B Zar" font-size="12.5" font-weight="bold">شکل (پ)</text>
+                                    </svg>
+                                </div>
+                                <div class="sub-item">الف) چرا «شکل الف» چندضلعی نیست؟ <span class="pts-note">[۰.۵]</span> و «شکل ب» چه نوع چندضلعی‌ای است؟ <span class="pts-note">[۰.۵]</span></div>
+                                <div class="answer-space" style="height: 19px;"></div>
+                                <div class="sub-item">ب) «شکل پ» چند محور تقارن دارد؟ <span class="pts-note">[۰.۵]</span> آیا نقطه <span class="mt"><span class="var">O</span></span> مرکز تقارن آن است؟ چرا؟ <span class="pts-note">[۰.۷۵]</span></div>
+                                <div class="answer-space" style="height: 15px;"></div>
+                            </td>
+                            <td class="col-score">۲.۲۵</td>
+                        </tr>
+
+                        <!-- سؤال ۲: چندگزینه‌ای مفهومی و محاسباتی با نمایش SVG زاویه خارجی -->
+                        <tr>
+                            <td class="col-row">۲</td>
+                            <td class="col-text mixed-text">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                                    <div style="flex: 1;">
+                                        گزینه صحیح را انتخاب کنید:
+                                        <div class="sub-item">الف) مجموع زاویه‌های خارجی کدام یک از چندضلعی‌های محدب زیر از بقیه <strong>بیشتر</strong> است؟ <span class="pts-note">[۱]</span>
+                                            <div class="options-grid">
+                                                <span>۱) مثلث متساوی‌الاضلاع ☐</span>
+                                                <span>۲) پنج‌ضلعی منتظم ☐</span>
+                                                <span>۳) دوازده‌ضلعی منتظم ☐</span>
+                                                <span>۴) همه با هم برابرند (<span class="mt"><span class="num">360</span><sup><span class="sym">°</span></sup></span>). ☐</span>
+                                            </div>
+                                        </div>
+                                        <div class="sub-item">ب) اگر اندازه هر زاویه خارجی یک چندضلعی منتظم <span class="mt"><span class="num">45</span><sup><span class="sym">°</span></sup></span> باشد، چند ضلع دارد؟ <span class="pts-note">[۰.۷۵]</span>
+                                            <div class="options-grid">
+                                                <span>۱) <span class="mt"><span class="num">6</span></span> ضلعی ☐</span>
+                                                <span>۲) <span class="mt"><span class="num">7</span></span> ضلعی ☐</span>
+                                                <span>۳) <span class="mt"><span class="num">8</span></span> ضلعی ☐</span>
+                                                <span>۴) <span class="mt"><span class="num">9</span></span> ضلعی ☐</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- SVG شماتیک زاویه خارجی 45° روی امتداد ضلع -->
+                                    <svg width="112" height="90" viewBox="0 0 112 90" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="108" height="86" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                        <!-- دو ضلع از هشت ضلعی منتظم و امتداد یکی از ضلع ها -->
+                                        <line x1="16" y1="62" x2="64" y2="62" stroke="#0f172a" stroke-width="2"/>
+                                        <line x1="64" y1="62" x2="98" y2="62" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+                                        <line x1="64" y1="62" x2="88" y2="38" stroke="#0f172a" stroke-width="2"/>
+                                        <line x1="16" y1="62" x2="16" y2="30" stroke="#0f172a" stroke-width="2"/>
+                                        <path d="M 16,30 L 38,14 L 72,14 L 88,38" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+                                        <!-- کمان زاویه خارجی 45° -->
+                                        <path d="M 80,62 A 16,16 0 0,0 75.3,50.7" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                                        <text x="80" y="54" font-family="B Nazanin" font-size="13" font-weight="bold" fill="#dc2626">۴۵°</text>
+                                        <text x="56" y="80" text-anchor="middle" font-family="B Zar" font-size="11.5" font-weight="bold" fill="#334155">زاویه خارجی</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۱.۷۵</td>
+                        </tr>
+
+                        <!-- سؤال ۳: توازی، تعامد، خطوط مورب، زاویه‌های مساوی و مکمل -->
+                        <tr>
+                            <td class="col-row">۳</td>
+                            <td class="col-text mixed-text">
+                                در شکل زیر، دو خط <span class="mt"><span class="var">L</span><sub><span class="num">1</span></sub></span> و <span class="mt"><span class="var">L</span><sub><span class="num">2</span></sub></span> با هم موازی‌اند (<span class="mt"><span class="var">L</span><sub><span class="num">1</span></sub> <span class="sym">∥</span> <span class="var">L</span><sub><span class="num">2</span></sub></span>) و خط <span class="mt"><span class="var">k</span></span> آن‌ها را قطع کرده است. با توجه به داده‌های شکل:
+                                <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-top: 2px;">
+                                    <div style="flex: 1;">
+                                        <div class="sub-item">الف) اندازه زاویه <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">x</span></span></span></span></span> را بیابید و دلیل هندسی آن را بنویسید. <span class="pts-note">[۱]</span></div>
+                                        <div class="answer-space" style="height: 20px;"></div>
+                                        <div class="sub-item">ب) با توجه به تقابل به رأس یا مکمل بودن، اندازه زاویه <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">y</span></span></span></span></span> را به دست آورید. <span class="pts-note">[۰.۷۵]</span></div>
+                                        <div class="answer-space" style="height: 20px;"></div>
+                                    </div>
+                                    <!-- SVG دقیق خطوط موازی L1 و L2 و مورب k -->
+                                    <svg width="204" height="106" viewBox="0 0 204 106" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="200" height="102" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+                                        <!-- خط موازی L1 در y=32 -->
+                                        <line x1="14" y1="32" x2="188" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+                                        <polygon points="188,32 181,29 181,35" fill="#0f172a"/>
+                                        <polygon points="14,32 21,29 21,35" fill="#0f172a"/>
+                                        <path d="M 152,27 L 157,32 L 152,37" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+                                        <text x="17" y="23" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">L<tspan dy="3" font-size="10" font-style="normal">1</tspan></text>
+
+                                        <!-- خط موازی L2 در y=76 -->
+                                        <line x1="14" y1="76" x2="188" y2="76" stroke="#0f172a" stroke-width="1.8"/>
+                                        <polygon points="188,76 181,73 181,79" fill="#0f172a"/>
+                                        <polygon points="14,76 21,73 21,79" fill="#0f172a"/>
+                                        <path d="M 152,71 L 157,76 L 152,81" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+                                        <text x="17" y="67" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">L<tspan dy="3" font-size="10" font-style="normal">2</tspan></text>
+
+                                        <!-- خط مورب k از (56,96) تا (136,10) -->
+                                        <line x1="56" y1="96" x2="136" y2="10" stroke="#0f172a" stroke-width="1.8"/>
+                                        <polygon points="136,10 129,13 134,18" fill="#0f172a"/>
+                                        <text x="142" y="18" font-family="Times New Roman" font-size="13.5" font-weight="bold" font-style="italic">k</text>
+
+                                        <!-- زاویه معلوم 128°: بالا-راست تقاطع L1 و k -->
+                                        <path d="M 130.5,32 A 15,15 0 0,0 125.7,21" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                                        <text x="131" y="26" font-family="B Nazanin" font-size="13.5" font-weight="bold" fill="#dc2626">۱۲۸°</text>
+
+                                        <!-- زاویه مجهول x: بالا-راست تقاطع L2 و k (متناظر با 128°) -->
+                                        <path d="M 89.6,76 A 15,15 0 0,0 84.8,65" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+                                        <text x="92" y="68" font-family="Times New Roman" font-size="14" font-weight="bold" font-style="italic" fill="#0f766e">x</text>
+
+                                        <!-- زاویه مجهول y: پایین-راست تقاطع L2 و k (مکمل x روی خط مورب k) -->
+                                        <path d="M 89.6,76 A 15,15 0 0,1 64.4,87" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+                                        <text x="80" y="95" font-family="Times New Roman" font-size="14" font-weight="bold" font-style="italic" fill="#7c3aed">y</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۱.۷۵</td>
+                        </tr>
+
+                        <!-- سؤال ۴: درستی یا نادرستی درباره ویژگی‌های چهارضلعی‌ها -->
+                        <tr>
+                            <td class="col-row">۴</td>
+                            <td class="col-text mixed-text">
+                                درستی یا نادرستی هر گزاره را مشخص کنید (هر مورد <span class="pts-note">[۰.۵]</span> نمره):
+                                <div class="sub-item">الف) در هر مستطیل، قطرها با هم برابرند و یکدیگر را نصف می‌کنند. &nbsp; درست ☐ &nbsp; نادرست ☐</div>
+                                <div class="sub-item">ب) هر متوازی‌الاضلاعی که قطرهایش بر هم عمود باشند، یک مستطیل است. &nbsp; درست ☐ &nbsp; نادرست ☐</div>
+                                <div class="sub-item">پ) در هر ذوزنقه متساوی‌الساقین، دو ساق و دو قطر با هم برابرند. &nbsp; درست ☐ &nbsp; نادرست ☐</div>
+                            </td>
+                            <td class="col-score">۱.۵</td>
+                        </tr>
+
+                        <!-- سؤال ۵: ویژگی‌های مستطیل و محاسبه زاویه و ضلع -->
+                        <tr>
+                            <td class="col-row">۵</td>
+                            <td class="col-text mixed-text">
+                                در مستطیل <span class="mt"><span class="var">ABCD</span></span> شکل زیر، قطرها در نقطه <span class="mt"><span class="var">O</span></span> یکدیگر را قطع کرده‌اند و <span class="mt"><span class="mt-ang3"><span class="ch-side">O</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">A</span></span><span class="ch-side">B</span></span> <span class="sym">=</span> <span class="num">34</span><sup><span class="sym">°</span></sup></span> است:
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px;">
+                                    <div style="flex: 1;">
+                                        <div class="sub-item">الف) اندازه زاویه <span class="mt"><span class="mt-ang3"><span class="ch-side">D</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">A</span></span><span class="ch-side">C</span></span></span></span> چند درجه است؟ <span class="pts-note">[۰.۷۵]</span></div>
+                                        <div class="answer-space" style="height: 20px;"></div>
+                                        <div class="sub-item">ب) اگر طول قطر <span class="mt"><span class="var">AC</span> <span class="sym">=</span> <span class="num">13</span> <span class="txt">سانتی‌متر</span></span> باشد، طول قطر <span class="mt"><span class="var">BD</span></span> و پاره خط <span class="mt"><span class="var">OB</span></span> چند سانتی‌متر است؟ <span class="pts-note">[۱.۲۵]</span></div>
+                                        <div class="answer-space" style="height: 18px;"></div>
+                                    </div>
+                                    <!-- SVG دقیق مستطیل ABCD -->
+                                    <svg width="182" height="96" viewBox="0 0 182 96" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="178" height="92" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                        <rect x="28" y="18" width="126" height="58" fill="#f0fdf4" stroke="#0f172a" stroke-width="1.8"/>
+                                        <line x1="28" y1="18" x2="154" y2="76" stroke="#475569" stroke-width="1.3" stroke-dasharray="3.5,2.5"/>
+                                        <line x1="154" y1="18" x2="28" y2="76" stroke="#475569" stroke-width="1.3" stroke-dasharray="3.5,2.5"/>
+                                        <polyline points="28,26 36,26 36,18" fill="none" stroke="#1d4ed8" stroke-width="1.4"/>
+                                        <path d="M 46,18 A 18,18 0 0,1 44,25.5" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+                                        <text x="50" y="28" font-family="B Nazanin" font-size="12.5" font-weight="bold" fill="#dc2626">۳۴°</text>
+
+                                        <text x="16" y="16" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">A</text>
+                                        <text x="157" y="16" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">B</text>
+                                        <text x="157" y="86" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">C</text>
+                                        <text x="16" y="86" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">D</text>
+                                        <circle cx="91" cy="47" r="2.3" fill="#0f172a"/>
+                                        <text x="87" y="39" font-family="Times New Roman" font-size="12.5" font-weight="bold" font-style="italic">O</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۲</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer">صفحه ۱ از ۲ — ادامه سؤال‌ها در صفحه بعد</div>
+        </div>
+
+        <!-- ==================== صفحه دوم: ادامه برگه سؤالات دانش‌آموز ==================== -->
+        <div class="pdf-page exam-page exam-page-2">
+            <div class="page-content">
+                <table class="questions-table">
+                    <thead>
+                        <tr>
+                            <th class="col-row">ردیف</th>
+                            <th class="col-text">ادامه سؤال‌های آزمون سوم فصل سوم ریاضی هشتم (صفحه ۲)</th>
+                            <th class="col-score">بارم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سؤال ۶: مجموع زاویه‌های داخلی و زاویه خارجی دوازده‌ضلعی منتظم + SVG دوازده‌ضلعی منتظم -->
+                        <tr>
+                            <td class="col-row">۶</td>
+                            <td class="col-text mixed-text">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                    <div style="flex: 1;">
+                                        در یک <strong>دوازده‌ضلعی منتظم</strong> (شکل روبه‌رو):
+                                        <div class="sub-item">الف) مجموع زاویه‌های داخلی آن چند درجه است؟ <span class="pts-note">[۱]</span></div>
+                                        <div class="answer-space" style="height: 20px;"></div>
+                                        <div class="sub-item">ب) اندازه هر زاویه داخلی و اندازه هر زاویه خارجی آن را محاسبه کنید. <span class="pts-note">[۰.۷۵]</span></div>
+                                        <div class="answer-space" style="height: 16px;"></div>
+                                    </div>
+                                    <!-- SVG دقیق دوازده‌ضلعی منتظم با نمایش زاویه داخلی و زاویه خارجی -->
+                                    <svg width="116" height="92" viewBox="0 0 116 92" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="112" height="88" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                        <!-- دوازده ضلعی منتظم حول (54, 46) با شعاع 31 -->
+                                        <polygon points="85.0,46.0 80.8,61.5 69.5,72.8 54.0,77.0 38.5,72.8 27.2,61.5 23.0,46.0 27.2,30.5 38.5,19.2 54.0,15.0 69.5,19.2 80.8,30.5" fill="#eff6ff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+                                        <!-- امتداد ضلع پایینی برای نمایش زاویه خارجی -->
+                                        <line x1="69.5" y1="72.8" x2="88.5" y2="78.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="2.5,2"/>
+                                        <path d="M 78.5,75.3 A 9,9 0 0,0 75.5,66.8" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+                                        <circle cx="54" cy="46" r="1.8" fill="#1d4ed8"/>
+                                        <text x="54" y="49" text-anchor="middle" font-family="Times New Roman" font-size="11" font-weight="bold" font-style="italic" fill="#1e3a8a">n = ۱۲</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۱.۷۵</td>
+                        </tr>
+
+                        <!-- سؤال ۷: سؤال استدلالی -->
+                        <tr>
+                            <td class="col-row">۷</td>
+                            <td class="col-text mixed-text">
+                                <strong>سؤال استدلالی:</strong> چهارضلعی <span class="mt"><span class="var">ABCD</span></span> در شکل زیر رسم شده و قطر <span class="mt"><span class="var">AC</span></span> آن را به دو مثلث تقسیم کرده است.
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px;">
+                                    <div style="flex: 1;">
+                                        <div class="sub-item">با توجه به مجموع زاویه‌های داخلی هر مثلث، نشان دهید مجموع زاویه‌های داخلی هر چهارضلعی محدب برابر <span class="mt"><span class="num">360</span><sup><span class="sym">°</span></sup></span> است. <span class="pts-note">[۲]</span></div>
+                                        <div class="answer-space" style="height: 22px;"></div>
+                                    </div>
+                                    <!-- SVG دقیق چهارضلعی ABCD با قطر AC -->
+                                    <svg width="176" height="90" viewBox="0 0 176 90" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="172" height="86" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                        <polygon points="34,20 136,14 148,72 24,74" fill="#fefce8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <line x1="34" y1="20" x2="148" y2="72" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4,2.5"/>
+                                        <text x="58" y="26" font-family="B Nazanin" font-size="12" font-weight="bold" fill="#1d4ed8">۱</text>
+                                        <text x="41" y="38" font-family="B Nazanin" font-size="12" font-weight="bold" fill="#0f766e">۲</text>
+                                        <text x="131" y="57" font-family="B Nazanin" font-size="12" font-weight="bold" fill="#1d4ed8">۳</text>
+                                        <text x="122" y="68" font-family="B Nazanin" font-size="12" font-weight="bold" fill="#0f766e">۴</text>
+
+                                        <text x="22" y="17" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">A</text>
+                                        <text x="139" y="13" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">B</text>
+                                        <text x="151" y="79" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">C</text>
+                                        <text x="12" y="81" font-family="Times New Roman" font-size="13" font-weight="bold" font-style="italic">D</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۲</td>
+                        </tr>
+
+                        <!-- سؤال ۸: بافت واقعی (کاشی‌کاری با مربع و مثلث متساوی‌الاضلاع) + SVG الگوی کاشی‌کاری -->
+                        <tr>
+                            <td class="col-row">۸</td>
+                            <td class="col-text mixed-text">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                    <div style="flex: 1;">
+                                        <strong>بافت واقعی — کاشی‌کاری دیوار حیاط:</strong> یک کاشی‌کار می‌خواهد با کنار هم قرار دادن <strong>دو مربع</strong> و <strong>سه مثلث متساوی‌الاضلاع</strong> دور یک نقطه مشترک (مطابق شکل روبه‌رو)، سطح دیوار را بپوشاند.
+                                        <div class="sub-item">الف) اندازه زاویه داخلی مربع و زاویه داخلی مثلث متساوی‌الاضلاع را بنویسید. <span class="pts-note">[۱]</span></div>
+                                        <div class="answer-space" style="height: 20px;"></div>
+                                        <div class="sub-item">ب) با محاسبه مجموع زاویه‌های این پنج کاشی در نقطه مشترک، بررسی کنید آیا کاشی‌کاری بدون فضای خالی امکان‌پذیر است؟ <span class="pts-note">[۱]</span></div>
+                                        <div class="answer-space" style="height: 16px;"></div>
+                                    </div>
+                                    <!-- SVG دقیق کاشی‌کاری دو مربع (90°+90°) و سه مثلث متساوی‌الاضلاع (60°+60°+60°) دور رأس مرکزی O -->
+                                    <svg width="116" height="94" viewBox="0 0 116 94" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="112" height="90" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                        <!-- مرکز O در (58,48) و شعاع ضلع L = 32 -->
+                                        <!-- مربع ۱ (پایین-راست): زاویه 0° تا 90° -->
+                                        <polygon points="58,48 90,48 90,80 58,80" fill="#dbeafe" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/>
+                                        <!-- مربع ۲ (پایین-چپ): زاویه 90° تا 180° -->
+                                        <polygon points="58,48 58,80 26,80 26,48" fill="#dbeafe" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/>
+                                        <!-- مثلث ۱ (چپ-بالا): زاویه 180° تا 240° -->
+                                        <polygon points="58,48 26,48 42,20.3" fill="#fef3c7" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/>
+                                        <!-- مثلث ۲ (بالا): زاویه 240° تا 300° -->
+                                        <polygon points="58,48 42,20.3 74,20.3" fill="#dcfce7" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/>
+                                        <!-- مثلث ۳ (راست-بالا): زاویه 300° تا 360° -->
+                                        <polygon points="58,48 74,20.3 90,48" fill="#fef3c7" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/>
+                                        <!-- برچسب زاویه‌ها و نقطه مشترک -->
+                                        <text x="72" y="68" text-anchor="middle" font-family="B Nazanin" font-size="11" font-weight="bold" fill="#1e3a8a">۹۰°</text>
+                                        <text x="44" y="68" text-anchor="middle" font-family="B Nazanin" font-size="11" font-weight="bold" fill="#1e3a8a">۹۰°</text>
+                                        <text x="58" y="32" text-anchor="middle" font-family="B Nazanin" font-size="10.5" font-weight="bold" fill="#15803d">۶۰°</text>
+                                        <circle cx="58" cy="48" r="2.7" fill="#dc2626"/>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۲</td>
+                        </tr>
+
+                        <!-- سؤال ۹: بافت واقعی (قاب آینه و وصل کردن وسط ضلع‌های مربع) + SVG -->
+                        <tr>
+                            <td class="col-row">۹</td>
+                            <td class="col-text mixed-text">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                                    <div style="flex: 1;">
+                                        <strong>بافت واقعی — قاب آینه هندسی:</strong> در یک قاب مربعی شکل به ضلع <span class="mt"><span class="num">40</span> <span class="txt">سانتی‌متر</span></span>، یک چهارضلعی جدید با وصل کردن وسط ضلع‌های مربع بزرگ ساخته شده است (شکل روبه‌رو).
+                                        <div class="sub-item">الف) چهارضلعی داخلی چه نوع شکلی است؟ (با توجه به برابر و عمود بودن قطرهای مربع توضیح دهید.) <span class="pts-note">[۱.۵]</span></div>
+                                        <div class="answer-space" style="height: 20px;"></div>
+                                        <div class="sub-item">ب) مساحت مربع بزرگ و مساحت چهارضلعی داخلی را به دست آورید. <span class="pts-note">[۱]</span></div>
+                                        <div class="answer-space" style="height: 16px;"></div>
+                                    </div>
+                                    <!-- SVG دقیق قاب آینه مربعی و چهارضلعی واصل اوساط اضلاع -->
+                                    <svg width="116" height="94" viewBox="0 0 116 94" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="112" height="90" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                        <!-- مربع بیرونی: x=26..90 (64px), y=12..76 (64px) -->
+                                        <rect x="26" y="12" width="64" height="64" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.7"/>
+                                        <!-- قطرهای مربع بیرونی -->
+                                        <line x1="26" y1="12" x2="90" y2="76" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2.5,2"/>
+                                        <line x1="90" y1="12" x2="26" y2="76" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2.5,2"/>
+                                        <!-- مربع داخلی واصل وسط ضلع‌ها: (58,12), (90,44), (58,76), (26,44) -->
+                                        <polygon points="58,12 90,44 58,76 26,44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7" stroke-linejoin="round"/>
+                                        <!-- نقاط وسط ضلع‌ها -->
+                                        <circle cx="58" cy="12" r="2.2" fill="#dc2626"/>
+                                        <circle cx="90" cy="44" r="2.2" fill="#dc2626"/>
+                                        <circle cx="58" cy="76" r="2.2" fill="#dc2626"/>
+                                        <circle cx="26" cy="44" r="2.2" fill="#dc2626"/>
+                                        <text x="58" y="88" text-anchor="middle" font-family="B Nazanin" font-size="11.5" font-weight="bold" fill="#0f172a">ضلع = ۴۰ cm</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۲.۵</td>
+                        </tr>
+
+                        <!-- سؤال ۱۰: سؤال ترکیبی (شش‌ضلعی منتظم و مربع با ضلع مشترک) -->
+                        <tr>
+                            <td class="col-row">۱۰</td>
+                            <td class="col-text mixed-text">
+                                <strong>سؤال ترکیبی:</strong> در شکل زیر، <span class="mt"><span class="var">ABCDEF</span></span> یک <strong>شش‌ضلعی منتظم</strong> و <span class="mt"><span class="var">DEGH</span></span> یک <strong>مربع</strong> با ضلع مشترک <span class="mt"><span class="var">DE</span></span> هستند که در خارج شش‌ضلعی قرار گرفته‌اند.
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px;">
+                                    <div style="flex: 1;">
+                                        <div class="sub-item">الف) اندازه زاویه داخلی <span class="mt"><span class="mt-ang3"><span class="ch-side">C</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">D</span></span><span class="ch-side">E</span></span></span></span> در شش‌ضلعی منتظم را محاسبه کنید. <span class="pts-note">[۱.۲۵]</span></div>
+                                        <div class="answer-space" style="height: 20px;"></div>
+                                        <div class="sub-item">ب) اندازه زاویه باز <span class="mt"><span class="mt-ang3"><span class="ch-side">C</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">D</span></span><span class="ch-side">H</span></span></span></span> (بین ضلع شش‌ضلعی و ضلع مربع در رأس <span class="mt"><span class="var">D</span></span>) چند درجه است؟ <span class="pts-note">[۱.۲۵]</span></div>
+                                        <div class="answer-space" style="height: 18px;"></div>
+                                    </div>
+                                    <!-- SVG دقیق شش‌ضلعی منتظم ABCDEF و مربع DEGH -->
+                                    <svg width="192" height="98" viewBox="0 0 192 98" style="flex-shrink: 0;">
+                                        <rect x="2" y="2" width="188" height="94" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                        <polygon points="32,49 48,21.3 80,21.3 96,49 80,76.7 48,76.7" fill="#dbeafe" stroke="#0f172a" stroke-width="1.7" stroke-linejoin="round"/>
+                                        <polygon points="96,49 80,76.7 107.7,92.7 123.7,65" fill="#fef3c7" stroke="#0f172a" stroke-width="1.7" stroke-linejoin="round"/>
+                                        <polyline points="92.5,55 98.5,58.5 102,52.5" fill="none" stroke="#1d4ed8" stroke-width="1.3"/>
+                                        <path d="M 90.5,39.5 A 11,11 0 0,1 105.5,54.5" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+
+                                        <text x="20" y="52" font-family="Times New Roman" font-size="12" font-weight="bold" font-style="italic">A</text>
+                                        <text x="41" y="18" font-family="Times New Roman" font-size="12" font-weight="bold" font-style="italic">B</text>
+                                        <text x="81" y="18" font-family="Times New Roman" font-size="12" font-weight="bold" font-style="italic">C</text>
+                                        <text x="99" y="45" font-family="Times New Roman" font-size="12.5" font-weight="bold" font-style="italic">D</text>
+                                        <text x="72" y="89" font-family="Times New Roman" font-size="12" font-weight="bold" font-style="italic">E</text>
+                                        <text x="40" y="89" font-family="Times New Roman" font-size="12" font-weight="bold" font-style="italic">F</text>
+                                        <text x="111" y="94" font-family="Times New Roman" font-size="12" font-weight="bold" font-style="italic">G</text>
+                                        <text x="127" y="68" font-family="Times New Roman" font-size="12" font-weight="bold" font-style="italic">H</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td class="col-score">۲.۵</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page-footer">صفحه ۲ از ۲ — با آرزوی موفقیت برای شما دانش‌آموز عزیز</div>
+        </div>
+
+        <!-- ==================== پاسخنامه تشریحی (صفحات ۳ و ۴) ==================== -->
+        <div id="answer-key-section" class="visible">
+            <div class="pdf-page key-page">
+                <div class="page-content">
+                    <div class="key-title">پاسخنامه تشریحی آزمون سوم فصل سوم ریاضی هشتم — چندضلعی‌ها (صفحه ۱ از ۲)</div>
+                    <table class="key-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 6%;">سؤال</th>
+                                <th style="width: 76%;">پاسخ دقیق، مراحل کامل حل و استدلال هندسی</th>
+                                <th style="width: 18%;">بارم مراحل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align: center;">۱</td>
+                                <td class="mixed-text">
+                                    <strong>الف)</strong> «شکل الف» چندضلعی نیست؛ زیرا یک خط شکسته <strong>باز</strong> است (دو سر آن به هم نرسیده‌اند). «شکل ب» یک <strong>پنج‌ضلعی مقعر</strong> است؛ زیرا یکی از زاویه‌های داخلی آن بزرگ‌تر از <span class="mt"><span class="num">180</span><sup><span class="sym">°</span></sup></span> است و امتداد بعضی ضلع‌ها از درون شکل می‌گذرد.<br>
+                                    <strong>ب)</strong> «شکل پ» (مثلث متساوی‌الاضلاع) دارای <strong><span class="mt"><span class="num">3</span></span> محور تقارن</strong> است. خیر، نقطه <span class="mt"><span class="var">O</span></span> مرکز تقارن آن نیست؛ زیرا با دوران <span class="mt"><span class="num">180</span><sup><span class="sym">°</span></sup></span> حول نقطه <span class="mt"><span class="var">O</span></span> رأس بالایی به پایین می‌آید و شکل بر خودش منطبق نمی‌شود.
+                                </td>
+                                <td style="text-align: center;">الف: ۰.۵ + ۰.۵<br>ب: ۰.۵ + ۰.۷۵<br>(جمع: ۲.۲۵)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۲</td>
+                                <td class="mixed-text">
+                                    <strong>الف) گزینه (۴)</strong> صحیح است؛ مجموع زاویه‌های خارجی هر چندضلعی محدب مستقل از تعداد ضلع‌ها و همواره برابر <span class="mt"><span class="num">360</span><sup><span class="sym">°</span></sup></span> است.<br>
+                                    <strong>ب) گزینه (۳)</strong> صحیح است؛ تعداد ضلع‌ها از تقسیم مجموع زاویه‌های خارجی بر اندازه یک زاویه خارجی به دست می‌آید: <span class="mt"><span class="mt-frac"><span><span class="num">360</span><sup><span class="sym">°</span></sup></span><span><span class="num">45</span><sup><span class="sym">°</span></sup></span></span> <span class="sym">=</span> <span class="num">8</span></span> (هشت‌ضلعی منتظم).
+                                </td>
+                                <td style="text-align: center;">الف: ۱<br>ب: ۰.۷۵<br>(جمع: ۱.۷۵)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۳</td>
+                                <td class="mixed-text">
+                                    <strong>الف)</strong> چون <span class="mt"><span class="var">L</span><sub><span class="num">1</span></sub> <span class="sym">∥</span> <span class="var">L</span><sub><span class="num">2</span></sub></span> و <span class="mt"><span class="var">k</span></span> خط مورب است، زاویه‌های <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">x</span></span></span></span></span> و <span class="mt"><span class="num">128</span><sup><span class="sym">°</span></sup></span> <strong>متناظر</strong> اند و با هم مساوی‌اند؛ پس <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">x</span></span></span></span> <span class="sym">=</span> <span class="num">128</span><sup><span class="sym">°</span></sup></span>.<br>
+                                    <strong>ب)</strong> زاویه‌های <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">x</span></span></span></span></span> و <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">y</span></span></span></span></span> روی خط مستقیم <span class="mt"><span class="var">k</span></span> مکمل یکدیگرند: <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">y</span></span></span></span> <span class="sym">=</span> <span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">-</span> <span class="num">128</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">52</span><sup><span class="sym">°</span></sup></span>.
+                                </td>
+                                <td style="text-align: center;">الف: ۱<br>ب: ۰.۷۵<br>(جمع: ۱.۷۵)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۴</td>
+                                <td class="mixed-text">
+                                    <strong>الف) درست</strong>؛ مستطیل یک متوازی‌الاضلاع با زاویه‌های قائمه است و قطرهای آن با هم مساوی‌اند و یکدیگر را نصف می‌کنند.<br>
+                                    <strong>ب) نادرست</strong>؛ متوازی‌الاضلاعی که قطرهایش بر هم عمود باشند <strong>لوزی</strong> است (نه لزوماً مستطیل).<br>
+                                    <strong>پ) درست</strong>؛ در ذوزنقه متساوی‌الساقین به دلیل تقارن محوری، ساق‌ها و قطرها دو به دو برابرند.
+                                </td>
+                                <td style="text-align: center;">الف: ۰.۵<br>ب: ۰.۵<br>پ: ۰.۵<br>(جمع: ۱.۵)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۵</td>
+                                <td class="mixed-text">
+                                    <strong>الف)</strong> در مستطیل، هر زاویه داخلی قائمه (<span class="mt"><span class="num">90</span><sup><span class="sym">°</span></sup></span>) است؛ پس <span class="mt"><span class="mt-ang3"><span class="ch-side">D</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">A</span></span><span class="ch-side">C</span></span></span> <span class="sym">=</span> <span class="num">90</span><sup><span class="sym">°</span></sup> <span class="sym">-</span> <span class="num">34</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">56</span><sup><span class="sym">°</span></sup></span>.<br>
+                                    <strong>ب)</strong> قطرهای مستطیل برابرند، پس <span class="mt"><span class="var">BD</span> <span class="sym">=</span> <span class="var">AC</span> <span class="sym">=</span> <span class="num">13</span> <span class="txt">سانتی‌متر</span></span>. همچنین قطرها یکدیگر را نصف می‌کنند، پس <span class="mt"><span class="var">OB</span> <span class="sym">=</span> <span class="mt-frac"><span><span class="num">13</span></span><span><span class="num">2</span></span></span> <span class="sym">=</span> <span class="num">6.5</span> <span class="txt">سانتی‌متر</span></span>.
+                                </td>
+                                <td style="text-align: center;">الف: ۰.۷۵<br>ب: ۰.۵ (BD) + ۰.۷۵ (OB)<br>(جمع: ۲)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="page-footer">صفحه ۱ از ۲ پاسخ‌نامه تشریحی — ادامه پاسخ‌ها در صفحه بعد</div>
+            </div>
+
+            <div class="pdf-page key-page key-page-2">
+                <div class="page-content">
+                    <div class="key-title">پاسخنامه تشریحی آزمون سوم فصل سوم ریاضی هشتم — چندضلعی‌ها (صفحه ۲ از ۲)</div>
+                    <table class="key-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 6%;">سؤال</th>
+                                <th style="width: 76%;">پاسخ دقیق، مراحل کامل حل و استدلال هندسی</th>
+                                <th style="width: 18%;">بارم مراحل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align: center;">۶</td>
+                                <td class="mixed-text">
+                                    <strong>الف)</strong> مجموع زاویه‌های داخلی دوازده‌ضلعی (<span class="mt"><span class="var">n</span> <span class="sym">=</span> <span class="num">12</span></span>): <span class="mt"><span class="sym">(</span><span class="num">12</span> <span class="sym">-</span> <span class="num">2</span><span class="sym">) ×</span> <span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">10</span> <span class="sym">×</span> <span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">1800</span><sup><span class="sym">°</span></sup></span>.<br>
+                                    <strong>ب)</strong> اندازه هر زاویه داخلی: <span class="mt"><span class="mt-frac"><span><span class="num">1800</span><sup><span class="sym">°</span></sup></span><span><span class="num">12</span></span></span> <span class="sym">=</span> <span class="num">150</span><sup><span class="sym">°</span></sup></span> و اندازه هر زاویه خارجی: <span class="mt"><span class="mt-frac"><span><span class="num">360</span><sup><span class="sym">°</span></sup></span><span><span class="num">12</span></span></span> <span class="sym">=</span> <span class="num">30</span><sup><span class="sym">°</span></sup></span>.
+                                </td>
+                                <td style="text-align: center;">الف: ۱<br>ب: ۰.۵ + ۰.۲۵<br>(جمع: ۱.۷۵)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۷</td>
+                                <td class="mixed-text">
+                                    قطر <span class="mt"><span class="var">AC</span></span> چهارضلعی <span class="mt"><span class="var">ABCD</span></span> را به دو مثلث <span class="mt"><span class="var">ABC</span></span> و <span class="mt"><span class="var">ADC</span></span> تقسیم می‌کند.<br>
+                                    در مثلث <span class="mt"><span class="var">ABC</span></span> داریم: <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">A</span></span></span><sub><span class="num">1</span></sub> <span class="sym">+</span> <span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">B</span></span></span> <span class="sym">+</span> <span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">C</span></span></span><sub><span class="num">3</span></sub> <span class="sym">=</span> <span class="num">180</span><sup><span class="sym">°</span></sup></span> &nbsp;و در مثلث <span class="mt"><span class="var">ADC</span></span> داریم: <span class="mt"><span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">A</span></span></span><sub><span class="num">2</span></sub> <span class="sym">+</span> <span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">D</span></span></span> <span class="sym">+</span> <span class="mt-ang"><span class="ang-hat"><svg viewBox="0 0 12 8"><path d="M2.2,6.5 L6,1.5 L9.8,6.5 L7.6,6.5 L6,4.1 L4.4,6.5 Z" fill="#000"/></svg></span><span class="ang-target"><span class="var">C</span></span></span><sub><span class="num">4</span></sub> <span class="sym">=</span> <span class="num">180</span><sup><span class="sym">°</span></sup></span>.<br>
+                                    با جمع کردن زاویه‌های این دو مثلث، مجموع زاویه‌های داخلی چهارضلعی برابر است با: <span class="mt"><span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">+</span> <span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">360</span><sup><span class="sym">°</span></sup></span>.
+                                </td>
+                                <td style="text-align: center;">تقسیم به ۲ مثلث: ۰.۵<br>نوشتن روابط: ۱<br>جمع‌بندی: ۰.۵<br>(جمع: ۲)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۸</td>
+                                <td class="mixed-text">
+                                    <strong>الف)</strong> اندازه هر زاویه داخلی مربع برابر <span class="mt"><span class="num">90</span><sup><span class="sym">°</span></sup></span> و اندازه هر زاویه داخلی مثلث متساوی‌الاضلاع برابر <span class="mt"><span class="num">60</span><sup><span class="sym">°</span></sup></span> است.<br>
+                                    <strong>ب)</strong> جمع زاویه‌های دو مربع و سه مثلث در رأس مشترک: <span class="mt"><span class="sym">(</span><span class="num">2</span> <span class="sym">×</span> <span class="num">90</span><sup><span class="sym">°</span></sup><span class="sym">) + (</span><span class="num">3</span> <span class="sym">×</span> <span class="num">60</span><sup><span class="sym">°</span></sup><span class="sym">) =</span> <span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">+</span> <span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">360</span><sup><span class="sym">°</span></sup></span>. بله، چون مجموع زاویه‌ها دقیقاً <span class="mt"><span class="num">360</span><sup><span class="sym">°</span></sup></span> شد، هیچ فضای خالی باقی نمی‌ماند.
+                                </td>
+                                <td style="text-align: center;">الف: ۰.۵ + ۰.۵<br>ب: ۱<br>(جمع: ۲)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۹</td>
+                                <td class="mixed-text">
+                                    <strong>الف)</strong> چهارضلعی داخلی یک <strong>مربع</strong> است؛ زیرا قطرهای مربع بزرگ هم با هم <strong>برابرند</strong> (پس چهار ضلع شکل داخلی برابر می‌شوند) و هم بر هم <strong>عمودند</strong> (پس زاویه‌های داخلی شکل داخلی قائمه می‌شوند).<br>
+                                    <strong>ب)</strong> مساحت مربع بزرگ: <span class="mt"><span class="num">40</span> <span class="sym">×</span> <span class="num">40</span> <span class="sym">=</span> <span class="num">1600</span> <span class="txt">سانتی‌متر مربع</span></span> و مساحت مربع داخلی: <span class="mt"><span class="mt-frac"><span><span class="num">1600</span></span><span><span class="num">2</span></span></span> <span class="sym">=</span> <span class="num">800</span> <span class="txt">سانتی‌متر مربع</span></span>.
+                                </td>
+                                <td style="text-align: center;">الف: نوع (۰.۵) + دلیل (۱)<br>ب: ۰.۵ + ۰.۵<br>(جمع: ۲.۵)</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center;">۱۰</td>
+                                <td class="mixed-text">
+                                    <strong>الف)</strong> مجموع زاویه‌های داخلی شش‌ضلعی (<span class="mt"><span class="var">n</span> <span class="sym">=</span> <span class="num">6</span></span>): <span class="mt"><span class="sym">(</span><span class="num">6</span> <span class="sym">-</span> <span class="num">2</span><span class="sym">) ×</span> <span class="num">180</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">720</span><sup><span class="sym">°</span></sup></span>، پس <span class="mt"><span class="mt-ang3"><span class="ch-side">C</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">D</span></span><span class="ch-side">E</span></span></span> <span class="sym">=</span> <span class="mt-frac"><span><span class="num">720</span><sup><span class="sym">°</span></sup></span><span><span class="num">6</span></span></span> <span class="sym">=</span> <span class="num">120</span><sup><span class="sym">°</span></sup></span>.<br>
+                                    <strong>ب)</strong> زاویه داخلی مربع <span class="mt"><span class="mt-ang3"><span class="ch-side">E</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">D</span></span><span class="ch-side">H</span></span></span> <span class="sym">=</span> <span class="num">90</span><sup><span class="sym">°</span></sup></span> است. مجموع زاویه‌های گرد نقطه <span class="mt"><span class="var">D</span></span> برابر <span class="mt"><span class="num">360</span><sup><span class="sym">°</span></sup></span> است، پس:<br>
+                                    <span class="mt"><span class="mt-ang3"><span class="ch-side">C</span><span class="ch-mid-wrap"><span class="ch-mid-hat"><svg viewBox="0 0 12 7" width="9" height="6"><path d="M2.2,6.2 L6,1.2 L9.8,6.2 L7.6,6.2 L6,3.8 L4.4,6.2 Z" fill="#000"/></svg></span><span class="ch-mid-letter">D</span></span><span class="ch-side">H</span></span></span> <span class="sym">=</span> <span class="num">360</span><sup><span class="sym">°</span></sup> <span class="sym">- (</span><span class="num">120</span><sup><span class="sym">°</span></sup> <span class="sym">+</span> <span class="num">90</span><sup><span class="sym">°</span></sup><span class="sym">) =</span> <span class="num">360</span><sup><span class="sym">°</span></sup> <span class="sym">-</span> <span class="num">210</span><sup><span class="sym">°</span></sup> <span class="sym">=</span> <span class="num">150</span><sup><span class="sym">°</span></sup></span>.
+                                </td>
+                                <td style="text-align: center;">الف: ۰.۷۵ + ۰.۵<br>ب: ۰.۵ + ۰.۷۵<br>(جمع: ۲.۵)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="page-footer">پایان پاسخ‌نامه تشریحی — جمع کل بارم آزمون: ۲۰ نمره</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            const digitMap = {
+                '0': '۰', '1': '۱', '2': '۲', '3': '۳', '4': '۴',
+                '5': '۵', '6': '۶', '7': '۷', '8': '۸', '9': '۹'
+            };
+            function convertTextToPersianDigits() {
+                const walker = document.createTreeWalker(
+                    document.body,
+                    NodeFilter.SHOW_TEXT,
+                    {
+                        acceptNode(node) {
+                            const parent = node.parentElement;
+                            if (!parent) return NodeFilter.FILTER_REJECT;
+                            if (parent.closest('script, style, textarea, input')) {
+                                return NodeFilter.FILTER_REJECT;
+                            }
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                    }
+                );
+                const textNodes = [];
+                while (walker.nextNode()) textNodes.push(walker.currentNode);
+                textNodes.forEach(node => {
+                    node.nodeValue = node.nodeValue.replace(/[0-9]/g, d => digitMap[d]);
+                });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', convertTextToPersianDigits);
+            } else {
+                convertTextToPersianDigits();
+            }
+        })();
+
+        function downloadHTMLFile() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Azmoon-Riazi-8-Fasl3-ChandZeligha-Nemone3-SVG.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function printAllTogether() {
+            const keySection = document.getElementById('answer-key-section');
+            const btn = document.getElementById('toggleKeyBtn');
+            keySection.classList.add('visible');
+            btn.textContent = '🙈 مخفی کردن پاسخ‌نامه تشریحی';
+            btn.classList.add('active');
+            document.body.classList.remove('print-exam-only', 'print-key-only');
+            document.body.classList.add('print-all');
+            window.print();
+        }
+
+        function printExamOnly() {
+            document.body.classList.remove('print-key-only', 'print-all');
+            document.body.classList.add('print-exam-only');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('print-exam-only');
+                document.body.classList.add('print-all');
+            }, 300);
+        }
+
+        function toggleAnswerKey() {
+            const keySection = document.getElementById('answer-key-section');
+            const btn = document.getElementById('toggleKeyBtn');
+            const isVisible = keySection.classList.toggle('visible');
+            if (isVisible) {
+                btn.textContent = '🙈 مخفی کردن پاسخ‌نامه تشریحی';
+                btn.classList.add('active');
+                keySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                btn.textContent = '📖 نمایش پاسخ‌نامه تشریحی';
+                btn.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
