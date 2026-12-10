@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موشن گرافیک: روابط بین پاره‌خط‌ها و زاویه‌ها</title>
+<meta name="claude:search" content="موشن گرافیک آموزشی هندسه به زبان فارسی، حدود ۷۵ ثانیه. روابط پاره‌خط‌ها (جمع، وسط، موازی، عمود، متقاطع) و زاویه‌ها (تند، قائمه، باز، متمم، مکمل، متقابل به رأس، خط مورب) به‌صورت انیمیشن روی زمینهٔ تیره با دکمه‌های پخش و نوار زمان. مشابه ویدیوی آموزشی ریاضی.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--panel:#121b30;--ink:#e8eefc;--mute:#94a3b8;--teal:#2dd4bf;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:1100px;padding:20px 16px 32px}
+h1{font-size:20px;margin:0 0 12px;font-weight:800}
+h1 span{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>روابط بین پاره‌خط‌ها و زاویه‌ها<span>موشن گرافیک هندسه</span></h1>
+
+<style>
+.stage{background:#0f172a;border:1px solid #1e293b;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/9}
+.stage svg{display:block;width:100%;height:100%}
+.stage svg text{font-family:'Vazirmatn',system-ui,sans-serif}
+.cap{margin-top:12px;min-height:84px;background:var(--panel);border:1px solid #1e293b;border-radius:14px;padding:14px 18px;font-size:19px;line-height:1.8;text-align:center;display:flex;align-items:center;justify-content:center}
+.cap b{color:var(--amber);font-weight:600}
+.cap div{text-align:center;width:100%}
+.hint{display:none;margin-top:8px;color:var(--mute);font-size:13px;text-align:center}
+@media (max-width:640px) and (orientation:portrait){.hint{display:block}.cap{font-size:17px}}
+</style>
+<div class="stage"><svg id="svg" viewBox="0 0 1280 720" role="img" aria-label="موشن گرافیک روابط پاره‌خط‌ها و زاویه‌ها"></svg></div>
+<div class="hint">برای دیدن بهتر شکل‌ها، گوشی را افقی نگه دارید.</div>
+<div class="cap" id="cap"></div>
+
+<style>
+.ctl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{background:#1e293b;color:var(--ink);border:1px solid #334155;border-radius:10px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer}
+.btn:hover{background:#273449}
+.btn.main{background:var(--teal);color:#06231f;border-color:var(--teal);font-weight:800;min-width:92px}
+#bar{flex:1;min-width:160px;accent-color:#2dd4bf;direction:ltr}
+#tm{color:var(--mute);font-size:14px;direction:ltr;min-width:84px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:transparent;color:var(--mute);border:1px solid #263248;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.wrap footer{margin-top:22px;padding-top:14px;border-top:1px solid #1e293b;text-align:center;color:var(--mute);font-size:14px}
+.chip.on{color:#06231f;background:var(--amber);border-color:var(--amber);font-weight:600}
+</style>
+<div class="ctl">
+  <button class="btn main" id="pp">توقف</button>
+  <button class="btn" id="rs">از اول</button>
+  <input type="range" id="bar" min="0" max="100" value="0" aria-label="نوار زمان">
+  <select class="btn" id="sp" aria-label="سرعت"><option value="0.5">۰٫۵×</option><option value="0.65">۰٫۶۵×</option><option value="0.8" selected>۰٫۸×</option><option value="1">۱×</option></select>
+  <span id="tm">0:00 / 0:00</span>
+</div>
+<div class="chips" id="chips"></div>
+<footer>گروه آموزشی شهرستان خانمیرزا</footer>
+</div>
+
+<script>
+const W=1280,H=720;
+const C={seg:'#2dd4bf',seg2:'#f472b6',ang:'#fbbf24',ang2:'#a78bfa',ink:'#e8eefc',mute:'#94a3b8',good:'#4ade80'};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const pr=(t,a,b)=>easeOut(lin(t,a,b));
+const f=n=>(+n).toFixed(1);
+const rad=d=>d*Math.PI/180;
+const pt=(c,r,a)=>[c[0]+r*Math.cos(rad(a)),c[1]-r*Math.sin(rad(a))];
+const win=(t,s,e,fi=.5,fo=.5)=>clamp(Math.min((t-s)/fi,(e-t)/fo));
+const g=(op,c)=>op<=0?'':`<g opacity="${f(op)}">${c}</g>`;
+
+function ln(a,b,p,col,w=7){if(p<=0)return'';return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(a[0]+(b[0]-a[0])*p)}" y2="${f(a[1]+(b[1]-a[1])*p)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}
+function dot(c,p,col=C.ink,r=11){if(p<=0)return'';return `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(r*p)}" fill="${col}"/>`}
+function tx(x,y,s,p,o={}){if(p<=0)return'';const {size=34,col=C.ink,weight=600,ltr=false,rise=14}=o;
+  return `<text x="${f(x)}" y="${f(y+(1-p)*rise)}" font-size="${size}" fill="${col}" text-anchor="middle" font-weight="${weight}" opacity="${f(p)}"${ltr?' direction="ltr" style="unicode-bidi:isolate"':''}>${s}</text>`}
+function wedge(c,r,a1,a2,p,col,fo=.3){if(p<=0)return'';const e=a1+(a2-a1)*p;const q1=pt(c,r,a1),q2=pt(c,r,e);const big=(e-a1)>180?1:0;
+  return `<path d="M${f(c[0])} ${f(c[1])} L${f(q1[0])} ${f(q1[1])} A${r} ${r} 0 ${big} 0 ${f(q2[0])} ${f(q2[1])} Z" fill="${col}" fill-opacity="${fo}" stroke="${col}" stroke-width="4" stroke-linejoin="round"/>`}
+function rightMark(c,a,s,p,col=C.ink){if(p<=0)return'';const u=[Math.cos(rad(a)),-Math.sin(rad(a))],v=[Math.cos(rad(a+90)),-Math.sin(rad(a+90))];const k=s*p;
+  const P1=[c[0]+u[0]*k,c[1]+u[1]*k],P2=[c[0]+(u[0]+v[0])*k,c[1]+(u[1]+v[1])*k],P3=[c[0]+v[0]*k,c[1]+v[1]*k];
+  return `<path d="M${f(P1[0])} ${f(P1[1])} L${f(P2[0])} ${f(P2[1])} L${f(P3[0])} ${f(P3[1])}" fill="none" stroke="${col}" stroke-width="4"/>`}
+function tick(x,y,p,col,h=20){if(p<=0)return'';return `<line x1="${x}" y1="${f(y-h*p)}" x2="${x}" y2="${f(y+h*p)}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`}
+function chev(x,y,col){return `<path d="M${x-9} ${y-14} L${x+9} ${y} L${x-9} ${y+14}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`}
+const head=(t,s)=>tx(640,105,s,pr(t,.1,.8),{size:50,weight:800});
+function seq(t,list,x,y,o){let k=-1;for(let i=0;i<list.length;i++)if(t>=list[i][0])k=i;if(k<0)return'';return tx(x,y,list[k][1],pr(t,list[k][0],list[k][0]+.5),o)}
+
+/* ---------- Scenes ---------- */
+const S=[];
+
+S.push({name:'آغاز',dur:5,caps:[[0,'در این موشن گرافیک، رابطه‌های مهم بین <b>پاره‌خط‌ها</b> و <b>زاویه‌ها</b> را می‌بینیم و بعد با چند مثال، مجهول‌ها را پیدا می‌کنیم.']],
+draw(t){
+  const V=[330,555];
+  let s=tx(640,215,'روابط بین',pr(t,.3,1.1),{size:84,weight:800});
+  s+=tx(640,330,'پاره‌خط‌ها و زاویه‌ها',pr(t,.7,1.5),{size:84,weight:800,col:C.seg});
+  s+=tx(640,405,'موشن گرافیک هندسه',pr(t,1.4,2.1),{size:34,col:C.mute,weight:400});
+  s+=ln(V,[V[0]+620,V[1]],pr(t,1.6,2.6),C.mute,6)+ln(V,pt(V,300,32),pr(t,2.0,3.0),C.ang,6);
+  s+=wedge(V,90,0,32,pr(t,2.8,3.6),C.ang,.3)+dot(V,pr(t,1.6,2.1),C.ink,11);
+  s+=tx(V[0]+135,V[1]-22,'32°',pr(t,3.4,4),{size:32,col:C.ang,ltr:true});
+  s+=dot([V[0]+620,V[1]],pr(t,2.4,3),C.seg,11);
+  s+=tx(640,630,'طراحی توسط محسن خورشیدی',pr(t,3,3.8),{size:30,col:C.ink,weight:600});
+  s+=tx(640,672,'تولید شده با هوش مصنوعی Claude',pr(t,3.3,4.1),{size:26,col:C.mute,weight:400});
+  return s}});
+
+S.push({name:'پاره‌خط',dur:7.5,caps:[[0,'پاره‌خط بخشی از یک خط است که با دو نقطهٔ <b>ابتدا</b> و <b>انتها</b> مشخص می‌شود.'],[4,'نقطهٔ وسط، پاره‌خط را به دو قسمت <b>مساوی</b> تقسیم می‌کند.']],
+draw(t){
+  const A=[300,380],B=[980,380],M=[640,380];
+  let s=head(t,'پاره‌خط');
+  s+=ln(A,B,pr(t,1.2,2.6),C.seg,9)+dot(A,pr(t,.4,1),C.ink,13)+dot(B,pr(t,.7,1.3),C.ink,13);
+  s+=tx(A[0],455,'A',pr(t,.6,1.2),{ltr:true,size:46})+tx(B[0],455,'B',pr(t,.9,1.5),{ltr:true,size:46});
+  s+=dot(M,pr(t,4,4.6),C.seg2,14)+tx(M[0],455,'M',pr(t,4,4.7),{ltr:true,size:46,col:C.seg2});
+  s+=g(pr(t,4.6,5.2),tick(470,380,1,C.seg2)+tick(810,380,1,C.seg2));
+  s+=seq(t,[[2.8,'AB = 6 cm'],[5,'AM = MB = 3 cm']],640,610,{ltr:true,size:48,col:C.seg});
+  return s}});
+
+S.push({name:'جمع پاره‌خط‌ها',dur:7.5,caps:[[0,'وقتی نقطهٔ B بین A و C باشد، دو پاره‌خط کنار هم قرار می‌گیرند.'],[3.6,'طول کل برابر است با <b>مجموع طول قسمت‌ها</b>.']],
+draw(t){
+  const A=[300,400],B=[700,400],Cc=[1000,400];
+  let s=head(t,'جمع پاره‌خط‌ها');
+  s+=ln(A,B,pr(t,.5,1.8),C.seg,9)+ln(B,Cc,pr(t,1.8,3),C.seg2,9);
+  s+=dot(A,pr(t,.3,.8),C.ink,13)+dot(B,pr(t,1.6,2.1),C.ink,13)+dot(Cc,pr(t,2.8,3.3),C.ink,13);
+  s+=tx(A[0],465,'A',pr(t,.4,1),{ltr:true,size:44})+tx(B[0],465,'B',pr(t,1.7,2.3),{ltr:true,size:44})+tx(Cc[0],465,'C',pr(t,2.9,3.5),{ltr:true,size:44});
+  s+=tx(500,365,'4',pr(t,1.9,2.6),{ltr:true,size:44,col:C.seg})+tx(850,365,'3',pr(t,3,3.6),{ltr:true,size:44,col:C.seg2});
+  const bp=pr(t,3.6,4.6);
+  if(bp>0){s+=`<path d="M300 510 L300 530 L${f(300+700*bp)} 530 ${bp>.98?'L1000 510':''}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`}
+  s+=tx(650,595,'AC',pr(t,4.4,5),{ltr:true,size:40});
+  s+=seq(t,[[3.2,'AB + BC = AC'],[5.6,'4 + 3 = 7']],640,675,{ltr:true,size:50,col:C.ang});
+  return s}});
+
+S.push({name:'موازی، عمود، متقاطع',dur:9.5,caps:[[0,'پاره‌خط‌های <b>موازی</b> هرگز همدیگر را قطع نمی‌کنند.'],[3.3,'پاره‌خط‌های <b>عمود</b> با زاویهٔ ۹۰ درجه به هم می‌رسند.'],[6.3,'پاره‌خط‌های <b>متقاطع</b> در یک نقطه همدیگر را قطع می‌کنند.']],
+draw(t){
+  let s=head(t,'سه وضعیت دو پاره‌خط');
+  let a=.4,px=1040;
+  s+=tx(px,215,'موازی',pr(t,a,a+.6),{size:44,weight:800,col:C.seg});
+  s+=ln([px-140,330],[px+140,330],pr(t,a+.4,a+1.4),C.seg,8)+ln([px-140,450],[px+140,450],pr(t,a+.8,a+1.8),C.seg2,8);
+  s+=g(pr(t,a+1.8,a+2.3),chev(px,330,C.seg)+chev(px,450,C.seg2));
+  s+=tx(px-168,340,'a',pr(t,a+1.4,a+2),{ltr:true,size:30,col:C.seg})+tx(px-168,460,'b',pr(t,a+1.4,a+2),{ltr:true,size:30,col:C.seg2});
+  s+=tx(px,555,'a ∥ b',pr(t,a+2,a+2.6),{ltr:true,size:48});
+  s+=tx(px,610,'هیچ نقطهٔ مشترکی ندارند',pr(t,a+2.3,a+2.9),{size:27,col:C.mute,weight:400});
+  a=3.3;px=640;
+  s+=tx(px,215,'عمود',pr(t,a,a+.6),{size:44,weight:800,col:C.ang});
+  s+=ln([px-150,400],[px+150,400],pr(t,a+.4,a+1.3),C.seg,8)+ln([px,520],[px,280],pr(t,a+.8,a+1.7),C.seg2,8);
+  s+=rightMark([px,400],0,36,pr(t,a+1.7,a+2.2),C.ang)+dot([px,400],pr(t,a+1.4,a+1.9),C.ink,9);
+  s+=tx(px,555,'a ⊥ b',pr(t,a+2,a+2.6),{ltr:true,size:48});
+  s+=tx(px,610,'با زاویهٔ ۹۰° به هم می‌رسند',pr(t,a+2.3,a+2.9),{size:27,col:C.mute,weight:400});
+  a=6.3;px=240;const O=[px,400];
+  s+=tx(px,215,'متقاطع',pr(t,a,a+.6),{size:44,weight:800,col:C.ang2});
+  s+=ln(pt(O,150,205),pt(O,150,25),pr(t,a+.4,a+1.3),C.seg,8)+ln(pt(O,150,310),pt(O,150,130),pr(t,a+.8,a+1.7),C.seg2,8);
+  s+=dot(O,pr(t,a+1.5,a+2),C.ang2,12)+tx(O[0]+34,O[1]+50,'O',pr(t,a+1.6,a+2.2),{ltr:true,size:32,col:C.ang2});
+  s+=tx(px,555,'a ∩ b = {O}',pr(t,a+2,a+2.6),{ltr:true,size:44});
+  s+=tx(px,610,'در یک نقطه همدیگر را قطع می‌کنند',pr(t,a+2.3,a+2.9),{size:25,col:C.mute,weight:400});
+  return s}});
+
+const KF=[[0,0],[.5,0],[2,55],[3,55],[3.8,90],[5,90],[5.8,140],[6.8,140],[7.8,180],[9,180]];
+function theta(t){for(let i=1;i<KF.length;i++){if(t<=KF[i][0]){const [t0,v0]=KF[i-1],[t1,v1]=KF[i];return v0+(v1-v0)*ease(lin(t,t0,t1))}}return 180}
+S.push({name:'انواع زاویه',dur:9,caps:[[0,'زاویه از دو نیم‌خط با یک نقطهٔ مشترک ساخته می‌شود؛ هرچه بازتر شود، اندازه‌اش بیشتر است.'],[2,'کمتر از ۹۰ درجه: زاویهٔ <b>تند</b>'],[3.8,'درست ۹۰ درجه: زاویهٔ <b>قائمه</b>'],[5.8,'بین ۹۰ و ۱۸۰ درجه: زاویهٔ <b>باز</b>'],[7.8,'۱۸۰ درجه: زاویهٔ <b>نیم‌صفحه</b> (خط راست)']],
+draw(t){
+  const V=[520,540],th=theta(t);
+  let type='',hint='',col=C.ang;
+  if(th>=.5){ if(th<89.5){type='تند';hint='کمتر از ۹۰°';col=C.ang}
+    else if(th<90.5){type='قائمه';hint='دقیقاً ۹۰°';col=C.good}
+    else if(th<179.5){type='باز';hint='بین ۹۰° و ۱۸۰°';col=C.ang2}
+    else{type='نیم‌صفحه';hint='دقیقاً ۱۸۰°';col=C.seg2}}
+  let s=head(t,'انواع زاویه');
+  s+=ln(V,[V[0]+360,V[1]],pr(t,.1,.6),C.mute,8)+ln(V,pt(V,360,th),1,C.ink,8);
+  s+=wedge(V,115,0,th,1,col,.32);
+  if(Math.abs(th-90)<.5)s+=rightMark(V,0,46,1,C.ink);
+  s+=dot(V,1,C.ink,12);
+  const k=pr(t,.2,.8);
+  s+=tx(1085,330,Math.round(th)+'°',k,{size:120,weight:800,ltr:true,col});
+  s+=tx(1085,425,type,type?1:0,{size:54,weight:800,col,rise:0});
+  s+=tx(1085,480,hint,type?1:0,{size:27,col:C.mute,weight:400,rise:0});
+  return s}});
+
+S.push({name:'متمم و مکمل',dur:9.5,caps:[[0,'دو زاویه که مجموعشان ۹۰ درجه باشد، <b>متمم</b> یکدیگرند.'],[4.6,'دو زاویه که مجموعشان ۱۸۰ درجه باشد، <b>مکمل</b> یکدیگرند.']],
+draw(t){
+  let s=head(t,'متمم و مکمل');
+  let V=[720,520];
+  s+=tx(900,205,'متمم',pr(t,.2,.8),{size:44,weight:800,col:C.ang});
+  s+=ln(V,[V[0]+330,V[1]],pr(t,.4,1.1),C.mute,7)+ln(V,[V[0],V[1]-330],pr(t,.8,1.5),C.mute,7)+ln(V,pt(V,330,35),pr(t,1.2,1.9),C.ink,7);
+  s+=wedge(V,135,0,35,pr(t,1.9,2.7),C.ang)+wedge(V,100,35,90,pr(t,2.1,2.9),C.ang2);
+  s+=tx(...pt(V,190,17.5).map((v,i)=>i?v+12:v),'35°',pr(t,2.8,3.4),{ltr:true,size:34,col:C.ang});
+  s+=tx(...pt(V,150,62.5).map((v,i)=>i?v+12:v),'55°',pr(t,3,3.6),{ltr:true,size:34,col:C.ang2});
+  s+=rightMark(V,0,32,pr(t,3.2,3.7))+dot(V,pr(t,.4,.9),C.ink,11);
+  s+=tx(900,640,'35° + 55° = 90°',pr(t,3.5,4.2),{ltr:true,size:44});
+  V=[330,520];
+  s+=tx(330,205,'مکمل',pr(t,4.4,5),{size:44,weight:800,col:C.seg2});
+  s+=ln([60,520],[600,520],pr(t,4.6,5.4),C.mute,7)+ln(V,pt(V,290,130),pr(t,5.2,6),C.ink,7);
+  s+=wedge(V,125,0,130,pr(t,6,6.9),C.ang)+wedge(V,100,130,180,pr(t,6.2,7),C.ang2);
+  s+=tx(...pt(V,190,65).map((v,i)=>i?v+12:v),'130°',pr(t,6.8,7.4),{ltr:true,size:34,col:C.ang});
+  s+=tx(...pt(V,160,155).map((v,i)=>i?v+12:v),'50°',pr(t,7,7.6),{ltr:true,size:34,col:C.ang2});
+  s+=dot(V,pr(t,4.8,5.3),C.ink,11);
+  s+=tx(330,640,'130° + 50° = 180°',pr(t,7.5,8.2),{ltr:true,size:44});
+  return s}});
+
+S.push({name:'متقابل به رأس',dur:9.5,caps:[[0,'وقتی دو خط همدیگر را قطع می‌کنند، <b>چهار زاویه</b> ساخته می‌شود.'],[2.2,'زاویه‌های روبه‌رو (متقابل به رأس) با هم <b>مساوی</b>‌اند.'],[6.7,'زاویه‌های کنار هم (مجاور) <b>مکمل</b>‌اند و مجموعشان ۱۸۰ درجه است.']],
+draw(t){
+  const O=[640,420];
+  let s=head(t,'زاویه‌های متقابل به رأس');
+  s+=ln([O[0]-320,420],[O[0]+320,420],pr(t,.4,1.3),C.seg,8)+ln(pt(O,260,230),pt(O,260,50),pr(t,1,1.9),C.seg2,8);
+  s+=wedge(O,85,0,50,pr(t,2.2,3),C.ang)+wedge(O,85,180,230,pr(t,2.4,3.2),C.ang);
+  s+=tx(...pt(O,140,25).map((v,i)=>i?v+12:v),'50°',pr(t,3,3.6),{ltr:true,size:34,col:C.ang})+tx(...pt(O,140,205).map((v,i)=>i?v+12:v),'50°',pr(t,3.1,3.7),{ltr:true,size:34,col:C.ang});
+  s+=wedge(O,85,50,180,pr(t,4.4,5.3),C.ang2)+wedge(O,85,230,360,pr(t,4.6,5.5),C.ang2);
+  s+=tx(...pt(O,140,115).map((v,i)=>i?v+12:v),'130°',pr(t,5.2,5.8),{ltr:true,size:34,col:C.ang2})+tx(...pt(O,140,295).map((v,i)=>i?v+12:v),'130°',pr(t,5.3,5.9),{ltr:true,size:34,col:C.ang2});
+  s+=dot(O,pr(t,1.8,2.3),C.ink,11);
+  s+=seq(t,[[3.4,'50° = 50°'],[5.6,'130° = 130°'],[7.2,'50° + 130° = 180°']],640,690,{ltr:true,size:48});
+  s+=seq(t,[[3.4,'متقابل به رأس'],[5.6,'متقابل به رأس'],[7.2,'مجاور']],1100,290,{size:38,weight:800,col:C.ang});
+  s+=seq(t,[[3.4,'مساوی‌اند'],[5.6,'مساوی‌اند'],[7.2,'مکمل‌اند']],1100,342,{size:30,col:C.mute,weight:400});
+  return s}});
+
+S.push({name:'خط مورب',dur:11.5,caps:[[0,'حالا دو خط موازی را با یک <b>خط مورب</b> قطع می‌کنیم؛ هشت زاویه ساخته می‌شود.'],[2.6,'زاویه‌های <b>متناظر</b> با هم مساوی‌اند.'],[5.4,'زاویه‌های <b>متبادل داخلی</b> هم مساوی‌اند.'],[8.2,'زاویه‌های <b>هم‌جهت داخلی</b> مکمل‌اند؛ مجموعشان ۱۸۰ درجه است.']],
+draw(t){
+  const P=[660,260],Q=[660-210/Math.tan(rad(65)),470];
+  let s=head(t,'دو خط موازی و یک مورب');
+  s+=ln([160,260],[1120,260],pr(t,.3,1),C.seg,6)+ln([160,470],[1120,470],pr(t,.6,1.3),C.seg2,6);
+  s+=ln(pt(Q,110,245),pt(P,110,65),pr(t,1.2,2.2),C.ink,6);
+  s+=g(pr(t,1.4,1.9),chev(260,260,C.seg)+chev(260,470,C.seg2)+chev(1020,260,C.seg)+chev(1020,470,C.seg2));
+  s+=tx(1150,270,'a',pr(t,1.3,1.9),{ltr:true,size:30,col:C.seg})+tx(1150,480,'b',pr(t,1.3,1.9),{ltr:true,size:30,col:C.seg2});
+  s+=dot(P,pr(t,2,2.5),C.ink,9)+dot(Q,pr(t,2,2.5),C.ink,9);
+  const R=72,L=122,lab=(c,a,txt,p,col)=>tx(...pt(c,L,a).map((v,i)=>i?v+11:v),txt,p,{ltr:true,size:32,col});
+  // beat 1: corresponding
+  let w=win(t,2.6,5.2),p=pr(t,2.6,3.3);
+  s+=g(w,wedge(P,R,0,65,p,C.ang)+wedge(Q,R,0,65,p,C.ang)+lab(P,32.5,'65°',pr(t,3.2,3.7),C.ang)+lab(Q,32.5,'65°',pr(t,3.2,3.7),C.ang)
+    +tx(640,628,'زاویه‌های متناظر',pr(t,3.4,4),{size:42,weight:800,col:C.ang})+tx(640,690,'65° = 65°',pr(t,3.6,4.2),{ltr:true,size:44}));
+  // beat 2: alternate interior
+  w=win(t,5.4,8),p=pr(t,5.4,6.1);
+  s+=g(w,wedge(P,R,245,360,p,C.ang2)+wedge(Q,R,65,180,p,C.ang2)+lab(P,302.5,'115°',pr(t,6,6.5),C.ang2)+lab(Q,122.5,'115°',pr(t,6,6.5),C.ang2)
+    +tx(640,628,'زاویه‌های متبادل داخلی',pr(t,6.2,6.8),{size:42,weight:800,col:C.ang2})+tx(640,690,'115° = 115°',pr(t,6.4,7),{ltr:true,size:44}));
+  // beat 3: co-interior
+  w=win(t,8.2,11),p=pr(t,8.2,8.9);
+  s+=g(w,wedge(P,R,245,360,p,C.ang2)+wedge(Q,R,0,65,p,C.ang)+lab(P,302.5,'115°',pr(t,8.8,9.3),C.ang2)+lab(Q,32.5,'65°',pr(t,8.8,9.3),C.ang)
+    +tx(640,628,'زاویه‌های هم‌جهت داخلی',pr(t,9,9.6),{size:42,weight:800,col:C.seg2})+tx(640,690,'115° + 65° = 180°',pr(t,9.2,9.8),{ltr:true,size:44}));
+  return s}});
+
+
+/* ---------- Part 2: unknowns ---------- */
+function steps(t,t0,gap,items,x,y0,dy,size=42){
+  let s='';
+  items.forEach((it,i)=>{
+    const ts=t0+i*gap,p=pr(t,ts,ts+.6);if(p<=0)return;
+    const y=y0+i*dy;
+    if(it.box)s+=`<rect x="${x-285}" y="${f(y-size*.9+(1-p)*14)}" width="570" height="${f(size*1.35)}" rx="16" fill="rgba(74,222,128,.12)" stroke="${C.good}" stroke-width="3" opacity="${f(p)}"/>`;
+    s+=tx(x,y,it.s,p,{ltr:true,size,col:it.col||(it.box?C.good:C.ink),weight:it.box?800:600});
+  });
+  return s}
+function prob(o){
+  const caps=[[0,o.intro]].concat(o.items.map((it,i)=>[o.t0+i*o.gap,it.cap]));
+  const tr=o.t0+o.rev*o.gap;
+  S.push({name:o.name,dur:o.dur,caps,draw(t){
+    let s=head(t,o.title)+tx(640,168,o.stmt,pr(t,.3,1),{size:34,col:C.mute,weight:400});
+    s+=o.diagram(t,t>=tr,tr);
+    s+=steps(t,o.t0,o.gap,o.items,o.x,o.y0,o.dy,o.size||42);
+    return s}});
+}
+const lb=(c,r,a,txt,p,col,sz=32)=>tx(...pt(c,r,a).map((v,i)=>i?v+11:v),txt,p,{ltr:true,size:sz,col});
+
+S.push({name:'روش حل',dur:9,caps:[[0,'برای پیدا کردن مجهول‌ها، همیشه این چهار قدم را برویم.'],[2.2,'اول رابطهٔ درست را از شکل پیدا می‌کنیم.'],[3.8,'بعد با آن یک معادله می‌نویسیم.'],[5.4,'معادله را حل می‌کنیم و x را به دست می‌آوریم.'],[7,'در پایان جواب را در شکل جایگذاری و بررسی می‌کنیم.']],
+draw(t){
+  let s=head(t,'پیدا کردن مجهول');
+  [['رابطه را از شکل پیدا کن',C.seg],['معادله بنویس',C.ang],['معادله را حل کن',C.ang2],['جواب را بررسی کن',C.good]].forEach((r,i)=>{
+    const p=pr(t,.8+i*1.6,1.5+i*1.6);if(p<=0)return;const y=190+i*115;
+    s+=`<g opacity="${f(p)}" transform="translate(0 ${f((1-p)*20)})"><rect x="240" y="${y}" width="800" height="90" rx="22" fill="rgba(255,255,255,.05)" stroke="${r[1]}" stroke-width="2.5"/><circle cx="975" cy="${y+45}" r="30" fill="${r[1]}"/><text x="975" y="${y+57}" font-size="34" font-weight="800" fill="#0b1220" text-anchor="middle">${i+1}</text><text x="590" y="${y+57}" font-size="38" font-weight="800" fill="${C.ink}" text-anchor="middle">${r[0]}</text></g>`;
+  });
+  return s}});
+
+prob({name:'مثال ۱: پاره‌خط',title:'مثال ۱: پاره‌خط مجهول',stmt:'B بین A و C است؛ طول BC را پیدا کنید.',dur:12,t0:3.6,gap:1.9,rev:3,x:640,y0:490,dy:64,
+ intro:'طول AB برابر ۷ سانتی‌متر و طول کل AC برابر ۱۲ سانتی‌متر است. طول BC را نمی‌دانیم و آن را x می‌نامیم.',
+ items:[{s:'AB + BC = AC',cap:'رابطه: مجموع دو قسمت برابر کل پاره‌خط است.'},{s:'7 + x = 12',cap:'عددها را جایگذاری می‌کنیم.'},{s:'x = 12 − 7',cap:'عدد ۷ را به طرف دیگر می‌بریم.'},{s:'x = 5 cm',box:true,cap:'پس طول BC برابر ۵ سانتی‌متر است.'}],
+ diagram(t,done){const A=[290,265],B=[640,265],Cc=[890+0,265];
+  let s=ln(A,B,pr(t,.8,1.6),C.seg,9)+ln(B,Cc,pr(t,1.4,2.2),C.seg2,9);
+  s+=dot(A,pr(t,.6,1),C.ink,12)+dot(B,pr(t,1.3,1.7),C.ink,12)+dot(Cc,pr(t,2,2.4),C.ink,12);
+  s+=tx(A[0],328,'A',pr(t,.8,1.4),{ltr:true,size:40})+tx(B[0],328,'B',pr(t,1.5,2),{ltr:true,size:40})+tx(Cc[0],328,'C',pr(t,2.2,2.7),{ltr:true,size:40});
+  s+=tx(465,228,'7 cm',pr(t,1.8,2.4),{ltr:true,size:38,col:C.seg});
+  s+=seq(t,[[2.2,'x'],[3.6+3*1.9,'5 cm']],765,228,{ltr:true,size:38,col:C.seg2});
+  const bp=pr(t,2.6,3.4);if(bp>0)s+=`<path d="M290 355 L290 375 L${f(290+600*bp)} 375 ${bp>.98?'L890 355':''}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=tx(590,432,'12 cm',pr(t,3,3.6),{ltr:true,size:38});
+  return s}});
+
+prob({name:'مثال ۲: وسط پاره‌خط',title:'مثال ۲: نقطهٔ وسط',stmt:'M وسط AB است؛ x و طول AB را پیدا کنید.',dur:13,t0:3.8,gap:2,rev:2,x:640,y0:490,dy:64,
+ intro:'نقطهٔ M وسط پاره‌خط AB است؛ پس AM و MB با هم برابرند. طول‌ها بر حسب x نوشته شده‌اند.',
+ items:[{s:'3x + 1 = 2x + 6',cap:'چون M وسط است، دو طرف را برابر هم می‌نویسیم.'},{s:'x = 6 − 1 = 5',cap:'جمله‌های x را یک طرف و عددها را طرف دیگر می‌بریم؛ x برابر ۵ می‌شود.'},{s:'AM = 3(5) + 1 = 16',cap:'x را جایگذاری می‌کنیم: AM برابر ۱۶ است (MB هم ۱۶ می‌شود).'},{s:'AB = 2 × 16 = 32 cm',box:true,cap:'AB دو برابر AM است؛ یعنی ۳۲ سانتی‌متر.'}],
+ diagram(t){const A=[290,265],M=[640,265],B=[990,265];
+  let s=ln(A,M,pr(t,.8,1.6),C.seg,9)+ln(M,B,pr(t,1.4,2.2),C.seg2,9);
+  s+=dot(A,pr(t,.6,1),C.ink,12)+dot(M,pr(t,1.3,1.7),C.ink,12)+dot(B,pr(t,2,2.4),C.ink,12);
+  s+=tx(A[0],328,'A',pr(t,.8,1.4),{ltr:true,size:40})+tx(M[0],328,'M',pr(t,1.5,2),{ltr:true,size:40})+tx(B[0],328,'B',pr(t,2.2,2.7),{ltr:true,size:40});
+  s+=g(pr(t,2.4,3),tick(465,265,1,C.ink)+tick(815,265,1,C.ink));
+  const rv=3.8+2*2;
+  s+=seq(t,[[2.2,'3x + 1'],[rv,'16']],465,228,{ltr:true,size:38,col:C.seg})+seq(t,[[2.2,'2x + 6'],[rv,'16']],815,228,{ltr:true,size:38,col:C.seg2});
+  const bp=pr(t,3.8+3*2,3.8+3*2+.8);if(bp>0)s+=`<path d="M290 355 L290 375 L${f(290+700*bp)} 375 ${bp>.98?'L990 355':''}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+tx(640,432,'32 cm',pr(t,3.8+3*2+.4,3.8+3*2+1),{ltr:true,size:38});
+  return s}});
+
+prob({name:'مثال ۳: متمم',title:'مثال ۳: زاویه‌های متمم',stmt:'دو زاویهٔ متمم داریم؛ x و اندازهٔ زاویه‌ها را پیدا کنید.',dur:14.5,t0:3.6,gap:1.6,rev:4,x:325,y0:270,dy:68,size:40,
+ intro:'دو زاویه کنار هم، یک زاویهٔ قائمه را ساخته‌اند؛ یعنی متمم‌اند. اندازه‌هایشان 3x و 2x + 10 است.',
+ items:[{s:'3x + (2x+10) = 90',cap:'مجموع دو زاویهٔ متمم ۹۰ درجه است.'},{s:'5x + 10 = 90',cap:'جمله‌های x را با هم جمع می‌کنیم.'},{s:'5x = 80',cap:'عدد ۱۰ را به طرف دیگر می‌بریم.'},{s:'x = 16',col:C.ang,cap:'هر دو طرف را بر ۵ تقسیم می‌کنیم.'},{s:'3x = 48°',cap:'حالا اندازهٔ زاویهٔ اول را حساب می‌کنیم.'},{s:'2x + 10 = 42°',box:true,cap:'و زاویهٔ دوم ۴۲ درجه است؛ ۴۸ + ۴۲ = ۹۰ ✓'}],
+ diagram(t,done){const V=[800,530];
+  let s=ln(V,[V[0]+300,V[1]],pr(t,.5,1.2),C.mute,7)+ln(V,[V[0],V[1]-300],pr(t,.8,1.5),C.mute,7)+ln(V,pt(V,300,48),pr(t,1.2,1.9),C.ink,7);
+  s+=wedge(V,150,0,48,pr(t,1.9,2.6),C.ang)+wedge(V,110,48,90,pr(t,2.1,2.8),C.ang2);
+  s+=rightMark(V,0,34,pr(t,2.6,3.1))+dot(V,pr(t,.5,1),C.ink,11);
+  s+=lb(V,215,24,done?'48°':'3x',pr(t,2.6,3.2),C.ang,34)+lb(V,190,69,done?'42°':'2x + 10',pr(t,2.8,3.4),C.ang2,32);
+  return s}});
+
+prob({name:'مثال ۴: مکمل',title:'مثال ۴: زاویه‌های مکمل',stmt:'دو زاویهٔ مکمل داریم؛ x و اندازهٔ زاویه‌ها را پیدا کنید.',dur:14.5,t0:3.6,gap:1.6,rev:4,x:325,y0:270,dy:68,size:40,
+ intro:'دو زاویه روی یک خط راست کنار هم‌اند؛ یعنی مکمل‌اند. اندازه‌هایشان x + 20 و 2x + 10 است.',
+ items:[{s:'(x+20) + (2x+10) = 180',cap:'مجموع دو زاویهٔ مکمل ۱۸۰ درجه است.'},{s:'3x + 30 = 180',cap:'جمله‌های مشابه را جمع می‌کنیم.'},{s:'3x = 150',cap:'عدد ۳۰ را به طرف دیگر می‌بریم.'},{s:'x = 50',col:C.ang,cap:'بر ۳ تقسیم می‌کنیم.'},{s:'x + 20 = 70°',cap:'زاویهٔ اول ۷۰ درجه است.'},{s:'2x + 10 = 110°',box:true,cap:'زاویهٔ دوم ۱۱۰ درجه است؛ ۷۰ + ۱۱۰ = ۱۸۰ ✓'}],
+ diagram(t,done){const V=[900,520];
+  let s=ln([V[0]-290,V[1]],[V[0]+290,V[1]],pr(t,.5,1.3),C.mute,7)+ln(V,pt(V,290,70),pr(t,1.2,1.9),C.ink,7);
+  s+=wedge(V,150,0,70,pr(t,1.9,2.6),C.ang)+wedge(V,110,70,180,pr(t,2.1,2.8),C.ang2);
+  s+=dot(V,pr(t,.5,1),C.ink,11);
+  s+=lb(V,220,35,done?'70°':'x + 20',pr(t,2.6,3.2),C.ang,32)+lb(V,185,125,done?'110°':'2x + 10',pr(t,2.8,3.4),C.ang2,32);
+  return s}});
+
+prob({name:'مثال ۵: متقابل به رأس',title:'مثال ۵: متقابل به رأس',stmt:'دو خط متقاطع‌اند؛ x و زاویهٔ y را پیدا کنید.',dur:12.5,t0:3.6,gap:1.9,rev:3,x:325,y0:290,dy:75,size:42,
+ intro:'زاویهٔ ۷۰ درجه و زاویهٔ 3x + 10 روبه‌روی هم‌اند؛ یعنی متقابل به رأس و مساوی‌اند.',
+ items:[{s:'3x + 10 = 70',cap:'زاویه‌های متقابل به رأس را مساوی قرار می‌دهیم.'},{s:'3x = 60',cap:'عدد ۱۰ را به طرف دیگر می‌بریم.'},{s:'x = 20',col:C.ang,cap:'بر ۳ تقسیم می‌کنیم.'},{s:'y = 180 − 70 = 110°',box:true,cap:'زاویهٔ y با زاویهٔ ۷۰ درجه مجاور و مکمل است؛ پس ۱۱۰ درجه می‌شود.'}],
+ diagram(t,done){const O=[900,430];
+  let s=ln([O[0]-250,430],[O[0]+250,430],pr(t,.5,1.3),C.seg,7)+ln(pt(O,230,250),pt(O,230,70),pr(t,.9,1.8),C.seg2,7);
+  s+=wedge(O,80,0,70,pr(t,1.9,2.6),C.ang)+wedge(O,80,180,250,pr(t,2,2.7),C.ang)+wedge(O,80,70,180,pr(t,2.2,2.9),C.ang2);
+  s+=dot(O,pr(t,1.6,2.1),C.ink,11);
+  s+=lb(O,130,35,'70°',pr(t,2.6,3.2),C.ang,32)+lb(O,140,215,done?'70°':'3x + 10',pr(t,2.7,3.3),C.ang,32)+lb(O,125,125,t>=3.6+3*1.9?'110°':'y',pr(t,2.8,3.4),C.ang2,34);
+  return s}});
+
+function parGeo(t,ang){
+  const P=[930,270],Q=[930-200/Math.tan(rad(ang)),470];
+  let s=ln([620,270],[1220,270],pr(t,.4,1.1),C.seg,6)+ln([620,470],[1220,470],pr(t,.6,1.3),C.seg2,6)+ln(pt(Q,95,ang+180),pt(P,95,ang),pr(t,1,1.9),C.ink,6);
+  s+=g(pr(t,1.4,1.9),chev(690,270,C.seg)+chev(690,470,C.seg2))+dot(P,pr(t,1.8,2.2),C.ink,8)+dot(Q,pr(t,1.8,2.2),C.ink,8);
+  return [s,P,Q]}
+prob({name:'مثال ۶: متناظر',title:'مثال ۶: زاویه‌های متناظر',stmt:'دو خط موازی و یک مورب داریم؛ x را پیدا کنید.',dur:11,t0:3.6,gap:1.9,rev:2,x:325,y0:300,dy:80,size:44,
+ intro:'دو خط موازی‌اند و زاویه‌های متناظر با هم مساوی‌اند: 2x + 15 و ۷۵ درجه.',
+ items:[{s:'2x + 15 = 75',cap:'زاویه‌های متناظر را مساوی قرار می‌دهیم.'},{s:'2x = 60',cap:'عدد ۱۵ را به طرف دیگر می‌بریم.'},{s:'x = 30',box:true,cap:'بر ۲ تقسیم می‌کنیم؛ x برابر ۳۰ است. بررسی: 2(30) + 15 = 75 ✓'}],
+ diagram(t,done){const [s0,P,Q]=parGeo(t,75);
+  return s0+wedge(P,65,0,75,pr(t,2.2,2.9),C.ang)+wedge(Q,65,0,75,pr(t,2.2,2.9),C.ang)+lb(P,115,37.5,done?'75°':'2x + 15',pr(t,2.8,3.4),C.ang,30)+lb(Q,115,37.5,'75°',pr(t,2.8,3.4),C.ang,30)}});
+
+prob({name:'مثال ۷: هم‌جهت داخلی',title:'مثال ۷: هم‌جهت داخلی',stmt:'دو خط موازی و یک مورب داریم؛ x را پیدا کنید.',dur:14.5,t0:3.6,gap:1.6,rev:4,x:325,y0:270,dy:68,size:40,
+ intro:'زاویه‌های هم‌جهت داخلی مکمل‌اند: 3x + 10 و 2x + 20 جمعشان ۱۸۰ درجه است.',
+ items:[{s:'(3x+10) + (2x+20) = 180',cap:'مجموع دو زاویهٔ هم‌جهت داخلی ۱۸۰ درجه است.'},{s:'5x + 30 = 180',cap:'جمله‌های مشابه را جمع می‌کنیم.'},{s:'5x = 150',cap:'عدد ۳۰ را به طرف دیگر می‌بریم.'},{s:'x = 30',col:C.ang,cap:'بر ۵ تقسیم می‌کنیم.'},{s:'3x + 10 = 100°',cap:'زاویهٔ اول ۱۰۰ درجه است.'},{s:'2x + 20 = 80°',box:true,cap:'زاویهٔ دوم ۸۰ درجه است؛ ۱۰۰ + ۸۰ = ۱۸۰ ✓'}],
+ diagram(t,done){const [s0,P,Q]=parGeo(t,80);
+  return s0+wedge(P,65,260,360,pr(t,2.2,2.9),C.ang2)+wedge(Q,65,0,80,pr(t,2.2,2.9),C.ang)+lb(P,108,322,done?'100°':'3x + 10',pr(t,2.8,3.4),C.ang2,30)+lb(Q,135,22,done?'80°':'2x + 20',pr(t,2.8,3.4),C.ang,30)}});
+
+S.push({name:'تمرین',dur:17,caps:[[0,'حالا نوبت شماست! ویدیو را متوقف کنید و هر سه تمرین را خودتان حل کنید.'],[5.5,'تمرین ۱: AB = 15 − 6 = 9 سانتی‌متر.'],[9.5,'تمرین ۲: متمم ۵۵ درجه و مکمل ۱۴۵ درجه است.'],[13.5,'تمرین ۳: 4x + 5 = 65 پس x = 15.']],
+draw(t){
+  let s=head(t,'تمرین برای شما');
+  const rows=[
+   ['۱) B بین A و C است؛ طول AB را پیدا کنید.','AC = 15 cm ,  BC = 6 cm','AB = 9 cm',5.5],
+   ['۲) متمم و مکمل زاویهٔ داده‌شده را پیدا کنید.','∠A = 35°','55° , 145°',9.5],
+   ['۳) زاویه‌های متقابل به رأس؛ x را پیدا کنید.','(4x + 5)° = 65°','x = 15',13.5]];
+  rows.forEach((r,i)=>{
+    const p=pr(t,.8+i*.9,1.5+i*.9);if(p<=0)return;const y=170+i*165,ans=t>=r[3];
+    s+=`<g opacity="${f(p)}" transform="translate(0 ${f((1-p)*18)})"><rect x="60" y="${y}" width="1160" height="140" rx="22" fill="rgba(255,255,255,.05)" stroke="${ans?C.good:'#334155'}" stroke-width="2.5"/>`
+      +`<text x="850" y="${y+55}" font-size="32" font-weight="600" fill="${C.ink}" text-anchor="middle">${r[0]}</text>`
+      +`<text x="850" y="${y+108}" font-size="36" font-weight="800" fill="${C.ang}" text-anchor="middle" direction="ltr" style="unicode-bidi:isolate">${r[1]}</text>`
+      +`<line x1="440" y1="${y+22}" x2="440" y2="${y+118}" stroke="#334155" stroke-width="2"/>`
+      +(ans?`<text x="250" y="${y+88}" font-size="44" font-weight="800" fill="${C.good}" text-anchor="middle" direction="ltr" style="unicode-bidi:isolate" opacity="${f(pr(t,r[3],r[3]+.6))}">${r[2]}</text>`:`<text x="250" y="${y+92}" font-size="60" font-weight="800" fill="${C.mute}" text-anchor="middle">؟</text>`)
+      +`</g>`;
+  });
+  return s}});
+
+S.push({name:'جمع‌بندی',dur:8,caps:[[0,'این‌ها رابطه‌های اصلی پاره‌خط‌ها و زاویه‌ها هستند. اول رابطه، بعد معادله؛ با تمرین، پیدا کردن مجهول‌ها آسان می‌شود.']],
+draw(t){
+  let s=head(t,'جمع‌بندی');
+  const cards=[
+    [860,170,'پاره‌خط‌ها','AB + BC = AC','جمع طول‌ها، وسط: AM = MB',C.seg],
+    [460,170,'متمم','∠A + ∠B = 90°','مجموع دو زاویه ۹۰ درجه',C.ang],
+    [60,170,'مکمل','∠A + ∠B = 180°','مجموع دو زاویه ۱۸۰ درجه',C.seg2],
+    [660,410,'متقابل به رأس','∠a = ∠c','زاویه‌های روبه‌رو مساوی‌اند',C.ang2],
+    [260,410,'خط مورب','متناظر و متبادل: =','هم‌جهت داخلی: مکمل (180°)',C.good]];
+  cards.forEach((c,i)=>{
+    const p=pr(t,.5+i*.5,1.2+i*.5),[x,y,ti,fo,sub,col]=c;
+    if(p<=0)return;
+    const dy=(1-p)*24;
+    s+=`<g opacity="${f(p)}" transform="translate(0 ${f(dy)})"><rect x="${x}" y="${y}" width="360" height="210" rx="22" fill="rgba(255,255,255,.05)" stroke="${col}" stroke-width="2.5"/>`
+      +`<text x="${x+180}" y="${y+62}" font-size="36" font-weight="800" fill="${col}" text-anchor="middle">${ti}</text>`
+      +`<text x="${x+180}" y="${y+212-88}" font-size="${fo.length>14?30:38}" font-weight="600" fill="${C.ink}" text-anchor="middle" direction="ltr" style="unicode-bidi:isolate">${fo}</text>`
+      +`<text x="${x+180}" y="${y+178}" font-size="23" fill="${C.mute}" text-anchor="middle">${sub}</text></g>`;
+  });
+  return s}});
+
+S.push({name:'پایان',dur:6,caps:[[0,'پایان. موفق باشید!']],
+draw(t){
+  let s=tx(640,260,'پایان',pr(t,.3,1.1),{size:110,weight:800,col:C.seg});
+  s+=ln([440,320],[840,320],pr(t,.8,1.6),C.ang,6)+dot([440,320],pr(t,.8,1.2),C.ink,10)+dot([840,320],pr(t,1.3,1.7),C.ink,10);
+  s+=tx(640,430,'طراحی توسط محسن خورشیدی',pr(t,1.6,2.4),{size:46,weight:800});
+  s+=tx(640,500,'تولید شده با هوش مصنوعی Claude',pr(t,2,2.8),{size:34,col:C.mute,weight:400});
+  s+=tx(640,600,'گروه آموزشی شهرستان خانمیرزا',pr(t,2.6,3.4),{size:40,weight:800,col:C.ang});
+  return s}});
+
+/* ---------- Engine ---------- */
+const TOTAL=S.reduce((a,b)=>a+b.dur,0);
+const svg=document.getElementById('svg'),capEl=document.getElementById('cap'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),pp=document.getElementById('pp'),chipsEl=document.getElementById('chips');
+const BG=`<defs><pattern id="gp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(148,163,184,.08)" stroke-width="1"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#gp)"/>`;
+bar.max=Math.round(TOTAL*100);
+let SP=0.8,T=0,playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,dirty=true,last=performance.now(),lastCap='',lastScene=-1;
+const starts=[];{let a=0;S.forEach(s=>{starts.push(a);a+=s.dur})}
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=s.name;b.onclick=()=>{T=starts[i];dirty=true;if(!playing){}};chipsEl.appendChild(b)});
+const chips=[...chipsEl.children];
+const mmss=x=>{x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function locate(){for(let i=0;i<S.length;i++){if(T<starts[i]+S[i].dur||i===S.length-1)return[i,Math.min(T-starts[i],S[i].dur)]}}
+function render(){
+  const [i,lt]=locate(),sc=S[i];
+  const fade=Math.min(clamp(lt/.35),i<S.length-1?clamp((sc.dur-lt)/.35):1);
+  svg.innerHTML=BG+`<g opacity="${f(fade)}">${sc.draw(lt)}</g>`;
+  let c=sc.caps[0][1];for(const k of sc.caps){if(lt>=k[0])c=k[1]}
+  if(c!==lastCap){capEl.innerHTML='<div>'+c+'</div>';lastCap=c}
+  if(i!==lastScene){chips.forEach((x,j)=>x.classList.toggle('on',j===i));lastScene=i}
+  bar.value=Math.round(T*100);tm.textContent=mmss(T/SP)+' / '+mmss(TOTAL/SP);
+}
+function btn(){pp.textContent=playing?'توقف':(T>=TOTAL-.05?'پخش مجدد':'پخش')}
+function frame(ts){
+  const dt=Math.min((ts-last)/1000,.1);last=ts;
+  if(playing){T+=dt*SP;dirty=true;if(T>=TOTAL){T=TOTAL;playing=false;btn()}}
+  if(dirty){render();dirty=false}
+  requestAnimationFrame(frame)
+}
+pp.onclick=()=>{if(T>=TOTAL-.05)T=0;playing=!playing;btn();dirty=true};
+document.getElementById('rs').onclick=()=>{T=0;playing=true;btn();dirty=true};
+document.getElementById('sp').onchange=e=>{SP=+e.target.value;dirty=true};
+bar.oninput=()=>{T=bar.value/100;dirty=true};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();pp.onclick()}});
+btn();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
